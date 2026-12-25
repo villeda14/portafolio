@@ -4,8 +4,15 @@
 @import "./layout.css";
 @import "./buttons.css";
 @import "./sections.css";
+@import "./home-extra.css";
 @import "./modules.css";
+@import "./carousel.css";
 @import "./contact.css";
 @import "./dialogs.css";
 @import "./topology.css";
+@import "./demo-orden-cambio.css";
+@import "./demo-planilla.css";
+@import "./demo-grid.css";
+@import "./demo-tickets.css";
+@import "./pages.css";
 @import "./shell.css";

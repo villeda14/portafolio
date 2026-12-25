@@ -1,0 +1,335 @@
+[
+ {
+  "id": 16,
+  "proyecto_id": 5,
+  "titulo": "Direccionamiento VLSM",
+  "categoria": "Redes",
+  "descripcion": "Un bloque contiguo por sede, de 10.20.0.0 a 10.20.3.255, que permite resumir rutas y deja espacio para crecer; enlaces WAN punto a punto con máscara /30.",
+  "tecnologias": "VLSM, subnetting",
+  "orden": 1
+ },
+ {
+  "id": 17,
+  "proyecto_id": 5,
+  "titulo": "VLANs por área",
+  "categoria": "Redes",
+  "descripcion": "Seis VLANs (Administración, Ventas, TI, Servidores, Invitados y Gestión) más VLAN nativa y de cuarentena, para aislar el tráfico y aplicar políticas por área.",
+  "tecnologias": "VLANs, trunking 802.1Q",
+  "orden": 2
+ },
+ {
+  "id": 18,
+  "proyecto_id": 5,
+  "titulo": "Capa 3, redundancia y STP",
+  "categoria": "Redes",
+  "descripcion": "Switch core capa 3 con enrutamiento, dos switches de distribución con EtherChannel para la VLAN de gestión y spanning tree rápido con el core como raíz. Cada switch de acceso se conecta a ambos de distribución.",
+  "tecnologias": "Rapid-PVST, EtherChannel, switch capa 3",
+  "orden": 3
+ },
+ {
+  "id": 19,
+  "proyecto_id": 5,
+  "titulo": "WAN y enrutamiento estático",
+  "categoria": "Redes",
+  "descripcion": "Cuatro enlaces seriales punto a punto (clock rate 128000) entre la oficina central y cada sucursal, rutas estáticas por sucursal, ruta por defecto hacia el ISP y router-on-a-stick en las sucursales.",
+  "tecnologias": "Serial, rutas estáticas, router-on-a-stick",
+  "orden": 4
+ },
+ {
+  "id": 20,
+  "proyecto_id": 5,
+  "titulo": "Servicios centralizados",
+  "categoria": "Redes",
+  "descripcion": "Servidor DHCP con un pool por VLAN (con ip helper-address en las sucursales), DNS interno (intranet.altiplano.gt) y servidor HTTP de la intranet.",
+  "tecnologias": "DHCP, DNS, HTTP",
+  "orden": 5
+ },
+ {
+  "id": 21,
+  "proyecto_id": 5,
+  "titulo": "Seguridad básica",
+  "categoria": "Seguridad",
+  "descripcion": "SSH versión 2, contraseñas cifradas, port-security y BPDU guard en los puertos de acceso, y una red de invitados aislada del resto.",
+  "tecnologias": "SSH, port-security, BPDU guard",
+  "orden": 6
+ },
+ {
+  "id": 1,
+  "proyecto_id": 18,
+  "titulo": "En cifras",
+  "categoria": "Resumen",
+  "descripcion": "En las 4 páginas que exporté de este módulo: 50 regiones, 167 elementos de formulario, 63 procesos (57 en PL/SQL), 43 acciones dinámicas y 18 procesos AJAX. La lógica pesada vive en la base de datos, no en la pantalla.",
+  "tecnologias": "Page Designer, PL/SQL, JavaScript",
+  "orden": 1
+ },
+ {
+  "id": 2,
+  "proyecto_id": 18,
+  "titulo": "Cálculo de montos y generación del presupuesto",
+  "categoria": "Base de datos",
+  "descripcion": "El monto de la orden (diferencial entre lo propuesto y lo autorizado, sólo en las hojas del árbol) y la generación de renglones y actividades al autorizar son procesos PL/SQL con funciones locales. Al generar, se asigna el siguiente código libre del árbol de presupuesto y se sincronizan los registros asociados.",
+  "tecnologias": "PL/SQL, EXECUTE IMMEDIATE",
+  "orden": 2
+ },
+ {
+  "id": 3,
+  "proyecto_id": 18,
+  "titulo": "Borrador en JSON",
+  "categoria": "Datos",
+  "descripcion": "La cuadrícula completa se guarda como JSON en la propia orden y se consulta con JSON_TABLE. Permite autoguardar, restaurar y descartar el borrador sin tocar las tablas finales.",
+  "tecnologias": "JSON_TABLE, APEX_JSON, APEX_COLLECTION",
+  "orden": 3
+ },
+ {
+  "id": 4,
+  "proyecto_id": 18,
+  "titulo": "Calculadora de precios en el modal de actividad",
+  "categoria": "Interfaz",
+  "descripcion": "Siete campos enlazados (cantidad, costo, indirectos y precio) que se recalculan según el que cambió, con formato de moneda regionalizado. Una acción dinámica ejecuta el cálculo en PL/SQL y devuelve los valores ya formateados.",
+  "tecnologias": "Dynamic Actions, PL/SQL, formato de moneda",
+  "orden": 4
+ },
+ {
+  "id": 5,
+  "proyecto_id": 18,
+  "titulo": "Cuadrícula en árbol y menú contextual",
+  "categoria": "Interfaz",
+  "descripcion": "Cuadrícula jerárquica (plugin DHTMLX) para renglones y actividades, con mover, copiar y eliminar, menú contextual y configuración de columnas guardada. Incluye visor de auditoría y regiones de documentación.",
+  "tecnologias": "Plugin DHTMLX, menú contextual, JavaScript",
+  "orden": 5
+ },
+ {
+  "id": 6,
+  "proyecto_id": 18,
+  "titulo": "Motor de workflow",
+  "categoria": "Flujo",
+  "descripcion": "Estados borrador, pendiente, visto bueno, autorizado y rechazado con un motor de workflow y un visualizador. Los botones de acción de la pantalla se habilitan según el contexto y los permisos del paso actual.",
+  "tecnologias": "Workflow engine, PL/SQL",
+  "orden": 6
+ },
+ {
+  "id": 7,
+  "proyecto_id": 18,
+  "titulo": "Permisos, modo consulta y validaciones",
+  "categoria": "Seguridad",
+  "descripcion": "Permisos de edición, modo consulta cuando la orden deja de ser borrador y validación de renglones y actividades antes de enviarla.",
+  "tecnologias": "Autorización, validaciones, PL/SQL",
+  "orden": 7
+ },
+ {
+  "id": 8,
+  "proyecto_id": 19,
+  "titulo": "En cifras",
+  "categoria": "Resumen",
+  "descripcion": "En las 16 páginas de esta aplicación: 71 regiones, 114 elementos de formulario, 76 procesos (70 en PL/SQL), 40 acciones dinámicas y 56 procesos AJAX.",
+  "tecnologias": "Page Designer, PL/SQL, JavaScript",
+  "orden": 1
+ },
+ {
+  "id": 9,
+  "proyecto_id": 19,
+  "titulo": "Audiencia por vistas dinámicas",
+  "categoria": "Base de datos",
+  "descripcion": "Cada módulo define su vista de destinatarios; el sistema detecta si son empleados, proveedores o clientes por las columnas que trae y valida el nombre de la vista con DBMS_ASSERT antes de usarla en SQL dinámico.",
+  "tecnologias": "PL/SQL, DBMS_ASSERT, SQL dinámico",
+  "orden": 2
+ },
+ {
+  "id": 10,
+  "proyecto_id": 19,
+  "titulo": "56 procesos AJAX",
+  "categoria": "Interfaz",
+  "descripcion": "Listar participantes, guardar la selección, obtener respuestas generales e individuales, reenviar pendientes y descargar archivos: todo con procesos On Demand que devuelven JSON a la interfaz.",
+  "tecnologias": "AJAX callbacks, JSON, JavaScript",
+  "orden": 3
+ },
+ {
+  "id": 11,
+  "proyecto_id": 19,
+  "titulo": "Editor de encuestas y test en vivo",
+  "categoria": "Interfaz",
+  "descripcion": "Editor con grupos y preguntas (Likert, NPS, opción, casillas…), visibilidad condicional y puntuación, con prueba en vivo dentro de la misma pantalla, sobre regiones de contenido dinámico y JavaScript.",
+  "tecnologias": "Dynamic Content, JavaScript, Dynamic Actions",
+  "orden": 4
+ },
+ {
+  "id": 12,
+  "proyecto_id": 19,
+  "titulo": "Respuestas en JSON y colecciones",
+  "categoria": "Datos",
+  "descripcion": "Las respuestas se guardan como JSON asociadas a cada participante; las selecciones y listas temporales se manejan con colecciones de APEX.",
+  "tecnologias": "APEX_JSON, APEX_COLLECTION",
+  "orden": 5
+ },
+ {
+  "id": 13,
+  "proyecto_id": 19,
+  "titulo": "Correo y enlaces firmados",
+  "categoria": "Integración",
+  "descripcion": "Envío con APEX_MAIL con plantilla HTML, en cola y con reporte de enviados, sin correo y con error. Cada enlace lleva una firma SHA-256 que valida una página pública, sin sesión, para saber con certeza quién responde.",
+  "tecnologias": "APEX_MAIL, STANDARD_HASH (SHA-256), página pública",
+  "orden": 6
+ },
+ {
+  "id": 14,
+  "proyecto_id": 19,
+  "titulo": "Validación de enlaces y vigencia",
+  "categoria": "Seguridad",
+  "descripcion": "La página pública recalcula la firma, comprueba que la publicación siga vigente, que esté dentro de fechas y que la persona no haya respondido ya. Republicar invalida los enlaces anteriores.",
+  "tecnologias": "SHA-256, validaciones, PL/SQL",
+  "orden": 7
+ },
+ {
+  "id": 15,
+  "proyecto_id": 19,
+  "titulo": "Plugins de región",
+  "categoria": "Interfaz",
+  "descripcion": "Cuadrículas con el plugin DHTMLX, visor de auditoría y regiones de documentación como componentes personalizados dentro de la aplicación.",
+  "tecnologias": "Plugins de región, DHTMLX",
+  "orden": 8
+ },
+ {
+  "id": 22,
+  "proyecto_id": 29,
+  "titulo": "Flujo completo de una planilla",
+  "categoria": "Flujo",
+  "descripcion": "La planilla pasa por En proceso, Calculada, Solicitar autorización, Autorizada, Trasladada y Pagada. Cada transición es una acción con sus propias validaciones, y si algo cambia después de calcular, el sistema avisa que el cálculo quedó desactualizado.",
+  "tecnologias": "PL/SQL, estados, validaciones",
+  "orden": 1
+ },
+ {
+  "id": 23,
+  "proyecto_id": 29,
+  "titulo": "Cálculo de la planilla con procedimientos en PL/SQL",
+  "categoria": "Base de datos",
+  "descripcion": "Un procedimiento calcula por empleado el sueldo, las horas extras, las bonificaciones, los descuentos de ley y propios de la empresa, y el líquido a recibir. Hay una variante que proyecta el cálculo hasta el cierre del periodo antes de solicitar la autorización.",
+  "tecnologias": "PL/SQL, procedimientos almacenados",
+  "orden": 2
+ },
+ {
+  "id": 24,
+  "proyecto_id": 29,
+  "titulo": "Autorización por centro de costo",
+  "categoria": "Flujo",
+  "descripcion": "Cada centro de costo tiene su autorizador; la planilla sólo avanza cuando todos aprueban. Quien rechaza debe escribir el motivo, y la planilla vuelve a edición para recalcular.",
+  "tecnologias": "Autorización, tablas de flujo, PL/SQL",
+  "orden": 3
+ },
+ {
+  "id": 25,
+  "proyecto_id": 29,
+  "titulo": "Validaciones antes del visto bueno",
+  "categoria": "Seguridad",
+  "descripcion": "Antes de pedir autorización se revisa que el cálculo esté vigente, que no haya horas extras pendientes de aprobar, que nadie quede con líquido negativo y que cada centro de costo tenga autorizador asignado.",
+  "tecnologias": "PL/SQL, validaciones declarativas",
+  "orden": 4
+ },
+ {
+  "id": 26,
+  "proyecto_id": 29,
+  "titulo": "Pantallas y acciones de la página",
+  "categoria": "Interfaz",
+  "descripcion": "Barra de acciones junto al título (Calcular, Proyectar y calcular, Solicitar visto bueno), montos con formato de moneda, menú de tres puntos en la cuadrícula y acciones dinámicas que llaman procesos AJAX sin recargar la página.",
+  "tecnologias": "Dynamic Actions, AJAX callbacks, CSS",
+  "orden": 5
+ },
+ {
+  "id": 27,
+  "proyecto_id": 29,
+  "titulo": "Datos del resumen y vistas de consulta",
+  "categoria": "Datos",
+  "descripcion": "Un resumen por empleado y por centro de costo se guarda al calcular, y varias vistas de base de datos alimentan las cuadrículas de autorización y de seguimiento.",
+  "tecnologias": "Vistas, PL/SQL, JSON",
+  "orden": 6
+ },
+ {
+  "id": 28,
+  "proyecto_id": 30,
+  "titulo": "Vistas guardadas por usuario",
+  "categoria": "Datos",
+  "descripcion": "Cada usuario guarda sus filtros, orden y columnas visibles con un nombre y puede volver a ellos. Una vista se guarda como JSON en una tabla y se aplica al cargar la cuadrícula.",
+  "tecnologias": "JSON, PL/SQL, APEX_JSON",
+  "orden": 1
+ },
+ {
+  "id": 29,
+  "proyecto_id": 30,
+  "titulo": "Menú de tres puntos según el estado",
+  "categoria": "Interfaz",
+  "descripcion": "La última columna muestra un menú con las acciones que aplican a cada fila (ver, aprobar, rechazar, anular) según su estado y el rol del usuario; el servidor vuelve a validarlas al ejecutarlas.",
+  "tecnologias": "JavaScript, plugin de región, AJAX",
+  "orden": 2
+ },
+ {
+  "id": 30,
+  "proyecto_id": 30,
+  "titulo": "Cuadrícula con plugin y datos por AJAX",
+  "categoria": "Interfaz",
+  "descripcion": "Se usa un plugin de cuadrícula tipo árbol (DHTMLX) al que se fueron agregando opciones: tres puntos, selección múltiple, botones dinámicos y encabezados agrupados. Los datos llegan por callbacks AJAX en JSON.",
+  "tecnologias": "Plugin DHTMLX, AJAX callbacks, JSON",
+  "orden": 3
+ },
+ {
+  "id": 31,
+  "proyecto_id": 30,
+  "titulo": "Acciones masivas y exportación",
+  "categoria": "Interfaz",
+  "descripcion": "Selección múltiple con una barra de acciones para aprobar o rechazar varias filas a la vez, y descarga de lo que se ve en CSV.",
+  "tecnologias": "JavaScript, CSV",
+  "orden": 4
+ },
+ {
+  "id": 32,
+  "proyecto_id": 31,
+  "titulo": "Aplicación nueva a partir de una anterior",
+  "categoria": "Resumen",
+  "descripcion": "Migré la mesa de ayuda de una aplicación con tarjetas a una nueva en Oracle APEX: 10 páginas entre cuadrículas en pestañas, modales (ticket nuevo, detalle, seguimiento, finalización, reasignación) y la bandeja de soporte.",
+  "tecnologias": "Oracle APEX, Page Designer",
+  "orden": 1
+ },
+ {
+  "id": 33,
+  "proyecto_id": 31,
+  "titulo": "Pestañas y cuadrículas por rol",
+  "categoria": "Interfaz",
+  "descripcion": "Quien reporta ve Sin confirmar, En gestión y Cerrados; soporte ve Por atender, En atención y Finalizados (90 días). Cada pestaña es una cuadrícula alimentada por un callback AJAX que consulta una vista de base de datos.",
+  "tecnologias": "AJAX callbacks, JSON, vistas, plugin de cuadrícula",
+  "orden": 2
+ },
+ {
+  "id": 34,
+  "proyecto_id": 31,
+  "titulo": "Reglas que se validan en el servidor",
+  "categoria": "Seguridad",
+  "descripcion": "Sólo el dueño del ticket puede confirmarlo, hay un límite de tickets sin confirmar y las acciones se comprueban en PL/SQL aunque el botón esté oculto en pantalla.",
+  "tecnologias": "PL/SQL, validaciones, autorización",
+  "orden": 3
+ },
+ {
+  "id": 35,
+  "proyecto_id": 31,
+  "titulo": "Adjuntos con plugin de gestión documental",
+  "categoria": "Integración",
+  "descripcion": "En lugar de arrastrar imágenes a un editor, los archivos se adjuntan con un plugin de gestión documental y quedan en una carpeta del módulo.",
+  "tecnologias": "Plugins, gestión documental",
+  "orden": 4
+ },
+ {
+  "id": 36,
+  "proyecto_id": 31,
+  "titulo": "Correos y notificaciones",
+  "categoria": "Integración",
+  "descripcion": "Cada seguimiento y cada cierre avisan por correo y notificación a quien reportó (el seguimiento con copia a su jefe), y hay un modal para escribirle al ingeniero asignado. El remitente, el destinatario y el asunto los define el servidor, y lo que escribe el usuario se escapa antes de armar el mensaje.",
+  "tecnologias": "Correo desde PL/SQL, notificaciones, HTML escapado",
+  "orden": 5
+ },
+ {
+  "id": 37,
+  "proyecto_id": 31,
+  "titulo": "Calificación con estrellas",
+  "categoria": "Interfaz",
+  "descripcion": "La confirmación pide una calificación en estrellas dentro de un diálogo propio (HTML, CSS y JavaScript) en el detalle del ticket, y sólo el dueño del ticket puede confirmar.",
+  "tecnologias": "JavaScript, CSS, PL/SQL",
+  "orden": 6
+ }
+]

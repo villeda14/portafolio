@@ -1,5 +1,5 @@
 import { state } from './state';
-import type { Modulo, Proyecto } from './types';
+import type { Modulo, Proyecto, TecnicaItem } from './types';
 
 /**
  * Capa de datos. Con la API local encendida se lee de MySQL (modo administrador);
@@ -24,18 +24,19 @@ async function getJson<T>(url: string, timeoutMs?: number): Promise<T> {
 
 export async function loadData(): Promise<void> {
   try {
-    const [m, p] = await Promise.all([
+    const [m, p, t] = await Promise.all([
       getJson<Modulo[]>('/api/modulos', 1500),
       getJson<Proyecto[]>('/api/proyectos', 1500),
+      getJson<TecnicaItem[]>('/api/tecnica', 1500),
     ]);
-    state.modulos = m; state.items = p; state.modoApi = true;
+    state.modulos = m; state.items = p; state.tecnica = t; state.modoApi = true;
   } catch {
     state.modoApi = false;
     try {
-      const [m, p] = await Promise.all([getJson<Modulo[]>('modulos.json'), getJson<Proyecto[]>('projects.json')]);
-      state.modulos = m; state.items = p;
+      const [m, p, t] = await Promise.all([getJson<Modulo[]>('modulos.json'), getJson<Proyecto[]>('projects.json'), getJson<TecnicaItem[]>('tecnica.json')]);
+      state.modulos = m; state.items = p; state.tecnica = t;
     } catch {
-      state.modulos = []; state.items = [];
+      state.modulos = []; state.items = []; state.tecnica = [];
     }
   }
   document.querySelectorAll('.admin').forEach((b) => b.classList.toggle('hidden', !state.modoApi));
@@ -53,6 +54,8 @@ function adminKey(): string {
   }
   return k;
 }
+
+export const projectUrl = (id: number) => `proyecto.html?id=${id}`;
 
 export async function adminRequest(method: 'POST' | 'PUT' | 'DELETE', path: string, body?: FormData | object): Promise<Response> {
   const isJson = body !== undefined && !(body instanceof FormData);

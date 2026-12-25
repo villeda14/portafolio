@@ -3,6 +3,7 @@ import { mkdir } from 'node:fs/promises';
 import { config } from './config';
 import { modulosRouter } from './routes/modulos';
 import { proyectosRouter } from './routes/proyectos';
+import { tecnicaRouter } from './routes/tecnica';
 
 await mkdir(config.uploadsDir, { recursive: true });
 
@@ -11,6 +12,7 @@ app.use(express.json());
 
 app.use('/api/modulos', modulosRouter);
 app.use('/api/proyectos', proyectosRouter);
+app.use('/api/tecnica', tecnicaRouter);
 
 // Sitio compilado (docs/): el mismo origen sirve la web y la API.
 app.use(express.static(config.publicDir));

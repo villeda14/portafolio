@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Plan de crecimiento 2027 · Redes + Oracle APEX</title>
+<style>
+:root {
+  --bg: #111315; --surface: #181b1f; --surface-2: #20242a; --border: #2c323a;
+  --text: #ecebe6; --muted: #a8a8a0; --amber: #f0a35e; --green: #8fbfae; --yellow: #e6c07b;
+  --danger: #e57373; --lilac: #a5b4fc; --sky: #7fc8d8; --r: 14px;
+  --mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--amber); }
+code { font: 500 .86em var(--mono); background: var(--surface-2); padding: 1px 6px; border-radius: 6px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3, h4 { line-height: 1.2; margin: 0; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 800; margin-bottom: 6px; }
+.eyebrow { font: 600 .75rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+.muted { color: var(--muted); }
+section { padding: 36px 0 8px; }
+.sec-lede { color: var(--muted); max-width: 70ch; margin: 0 0 18px; }
+
+/* Encabezado */
+.hero { padding: 44px 0 20px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; letter-spacing: -.02em; margin: 10px 0 12px; }
+.hero h1 span { background: linear-gradient(90deg, var(--amber), var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { max-width: 68ch; color: var(--muted); margin: 0 0 10px; }
+.setup { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 18px; }
+.setup label { display: grid; gap: 4px; font: 600 .75rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+input[type="date"], textarea, .btn { font: inherit; }
+input[type="date"] { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; min-height: 44px; color-scheme: dark; }
+.btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 16px; min-height: 44px; font-weight: 600; font-size: .9rem; cursor: pointer; transition: border-color .2s, transform .2s; }
+.btn:hover { border-color: var(--amber); }
+.btn.primary { background: var(--amber); color: #1a1208; border-color: var(--amber); }
+.btn:focus-visible, .chip:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.aviso { margin-top: 14px; padding: 10px 14px; border: 1px solid var(--yellow); border-radius: 10px; color: var(--yellow); font-size: .88rem; display: none; }
+
+/* Indicadores */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 22px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; display: grid; gap: 4px; }
+.kpi b { font: 800 1.9rem var(--mono); color: var(--amber); line-height: 1.1; }
+.kpi b.txt { font-size: 1.25rem; padding: 6px 0; }
+.kpi span { font: 600 .7rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--amber), var(--green)); transition: width .4s ease; }
+.total { margin-top: 14px; }
+.total small { display: flex; justify-content: space-between; color: var(--muted); font: 500 .8rem var(--mono); margin-bottom: 6px; }
+
+/* Barra de filtros */
+.filters { position: sticky; top: 0; z-index: 10; background: rgba(17, 19, 21, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); margin-top: 26px; }
+.filters .wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 10px; padding-bottom: 10px; }
+.chip { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 99px; padding: 4px 12px; min-height: 40px; font: 600 .82rem var(--sans); cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--amber); background: rgba(240, 163, 94, .14); color: var(--amber); }
+.filters .sep { flex: 1; min-width: 0; }
+.switch { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); cursor: pointer; min-height: 40px; }
+.switch input { width: 18px; height: 18px; accent-color: var(--amber); }
+
+/* Fecha de cada tarea hecha */
+.hecha-el { display: inline-block; margin-left: 8px; font: 600 .72rem var(--mono); color: var(--green); white-space: nowrap; }
+.hecha-el:empty { display: none; }
+
+/* Historial */
+.hist-barra { margin-top: 16px; display: grid; gap: 6px; }
+.hist-barra p { margin: 0; font-size: .86rem; max-width: 76ch; }
+.hist-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.dia { margin-top: 22px; }
+.dia-t { font: 700 .78rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.dia-t small { color: var(--muted); font-weight: 600; letter-spacing: 0; text-transform: none; }
+.eventos { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ev { display: grid; grid-template-columns: 60px 1fr; gap: 10px; align-items: baseline; padding: 9px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: .9rem; }
+.ev time { font: 600 .78rem var(--mono); color: var(--muted); white-space: nowrap; }
+.ev.ok b { color: var(--green); }
+.ev.des b { color: var(--yellow); }
+.ev.nota b { color: var(--lilac); }
+.ev.sem { border-color: var(--green); background: rgba(143, 191, 174, .08); }
+.ev.sem b { color: var(--green); }
+.hist-vacio { margin: 18px 0 0; padding: 18px; border: 1px dashed var(--border); border-radius: var(--r); color: var(--muted); }
+.mas { margin-top: 16px; }
+#guardado { position: fixed; right: 14px; bottom: 14px; z-index: 30; max-width: calc(100vw - 28px); background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 99px; padding: 8px 14px; font: 600 .78rem var(--mono); opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; pointer-events: none; }
+#guardado.visible { opacity: 1; transform: none; }
+#guardado.error { border-color: var(--danger); color: var(--danger); }
+
+/* Fases */
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.phase { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; display: grid; gap: 8px; align-content: start; }
+.phase h3 { font-size: 1.02rem; }
+.phase .meta { font: 600 .72rem var(--mono); color: var(--amber); letter-spacing: .08em; text-transform: uppercase; }
+.phase p { margin: 0; color: var(--muted); font-size: .9rem; }
+.phase small { color: var(--muted); font: 500 .78rem var(--mono); }
+
+/* Semanas */
+.fase-titulo { margin: 28px 0 10px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.fase-titulo h3 { font-size: 1.15rem; }
+.week { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); margin-bottom: 10px; overflow: hidden; }
+.week[open] { border-color: #3a424d; }
+.week.actual { border-color: var(--amber); box-shadow: 0 0 0 1px rgba(240, 163, 94, .35); }
+.week.sin-tareas { opacity: .45; }
+summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; min-height: 64px; }
+summary::-webkit-details-marker { display: none; }
+.num { width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); display: grid; place-items: center; font: 800 1rem var(--mono); }
+.week.actual .num { background: rgba(240, 163, 94, .16); border-color: var(--amber); color: var(--amber); }
+.week.completa .num { background: rgba(143, 191, 174, .16); border-color: var(--green); color: var(--green); }
+.s-titulo { font-weight: 700; }
+.s-fecha { display: block; font: 500 .78rem var(--mono); color: var(--muted); margin-top: 2px; }
+.s-cuenta { font: 700 .85rem var(--mono); color: var(--muted); text-align: right; }
+.s-cuenta .bar { width: 84px; margin-top: 6px; margin-left: auto; height: 6px; }
+.w-body { padding: 4px 18px 18px; display: grid; gap: 14px; }
+.tasks { display: grid; gap: 6px; }
+.task { display: grid; grid-template-columns: 24px auto 1fr; gap: 10px; align-items: start; padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid transparent; cursor: pointer; }
+.task:hover { border-color: var(--border); }
+.task input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--amber); }
+.task .txt { font-size: .94rem; }
+.task input:checked ~ .txt { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(168, 168, 160, .5); }
+.task[hidden] { display: none; }
+.pista { font: 700 .66rem var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 3px 8px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; margin-top: 2px; }
+.t-redes { color: var(--amber); } .t-serv { color: var(--green); } .t-seg { color: var(--danger); }
+.t-apex { color: var(--lilac); } .t-cv { color: var(--yellow); } .t-fis { color: var(--sky); }
+.core { color: var(--amber); font-weight: 800; margin-left: 4px; }
+.cajas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.caja { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface-2); }
+.caja h4 { font: 700 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin-bottom: 6px; }
+.caja p, .caja ul { margin: 0; font-size: .9rem; }
+.caja ul { padding-left: 18px; color: var(--muted); }
+textarea { width: 100%; min-height: 76px; resize: vertical; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: .9rem; }
+.nota-l { font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); display: block; margin-bottom: 6px; }
+
+/* Tablas y tarjetas de apoyo */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; display: grid; gap: 8px; align-content: start; }
+.card h3 { font-size: 1.02rem; }
+.card p { margin: 0; font-size: .92rem; color: var(--muted); }
+.card .tag { font: 600 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); }
+.card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .9rem; }
+.tabla { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tabla th, .tabla td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.tabla th { font: 700 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tabla td:first-child { font-weight: 700; white-space: nowrap; }
+.scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); }
+.reglas { border: 1px solid var(--danger); border-radius: var(--r); padding: 16px 18px; background: rgba(229, 115, 115, .06); }
+.reglas ul { margin: 8px 0 0; padding-left: 20px; }
+footer { padding: 40px 0 60px; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 640px) {
+  .filters { position: static; }
+  summary { grid-template-columns: 44px 1fr; }
+  .s-cuenta { grid-column: 2; text-align: left; display: flex; gap: 10px; align-items: center; }
+  .s-cuenta .bar { margin: 0; flex: 1; }
+  .task { grid-template-columns: 24px 1fr; }
+  .task .pista { grid-column: 2; justify-self: start; }
+  .task .txt { grid-column: 2; }
+  .ev { grid-template-columns: 48px 1fr; }
+  .hist-acciones .btn { flex: 1 1 100%; }
+  #hist-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #hist-kpis .kpi { padding: 12px; }
+  #hist-kpis .kpi b { font-size: 1.5rem; }
+  #hist-kpis .kpi b.txt { font-size: 1.1rem; padding: 4px 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar i, .btn, #guardado { transition: none; } }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --surface-2: #f3f3f3; --border: #ccc; --text: #111; --muted: #444; --amber: #8a4b00; }
+  body { background: #fff; color: #111; }
+  .filters, .setup, .btn, .switch, .aviso, #guardado { display: none !important; }
+  .week { break-inside: avoid; }
+  textarea { border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Plan semanal · Ingeniero en Telecomunicaciones y Redes + Oracle APEX</div>
+    <h1>Plan de crecimiento <span>2027</span></h1>
+    <p>26 semanas con proyectos en Packet Tracer, armados físicos, programas, servidores, ciberseguridad y proyectos reales que puedes mostrar en tu portafolio y en tu currículum. Cada semana tiene tareas pequeñas, un entregable y una línea lista para el CV.</p>
+    <p><b>Supuestos:</b> estás en cuarto semestre, trabajas tiempo completo y puedes dedicar unas <b>9 horas por semana</b> (unas <b>6</b> si activas <i>Mínimo viable</i>, que deja sólo las tareas marcadas con <span class="core">★</span>). Si tu semana es más corta, no te saltes el entregable: es lo que queda como evidencia.</p>
+    <div class="setup">
+      <label>Fecha de inicio (lunes)<input type="date" id="inicio"></label>
+      <button class="btn primary" id="ir-actual">Ir a mi semana</button>
+      <button class="btn" id="ver-historial">Ver historial</button>
+      <button class="btn" id="imprimir">Imprimir / PDF</button>
+      <button class="btn" id="exportar">Exportar progreso</button>
+      <button class="btn" id="importar">Importar progreso</button>
+      <button class="btn" id="reiniciar">Reiniciar</button>
+      <input type="file" id="archivo" accept="application/json" hidden>
+    </div>
+    <div class="aviso" id="aviso" role="alert">No se pudo guardar el progreso en este navegador (el almacenamiento está bloqueado o lleno). Usa <b>Exportar progreso</b> con frecuencia para no perderlo.</div>
+    <div class="aviso" id="recordatorio" role="status"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="total"><small><span id="total-txt">Progreso total</span><span id="total-pct">0 %</span></small><div class="bar"><i id="total-bar"></i></div></div>
+  </div>
+</header>
+
+<div class="filters" id="filtros"><div class="wrap" id="filtros-in"></div></div>
+
+<main class="wrap">
+  <section id="fases">
+    <div class="eyebrow">Mapa</div>
+    <h2>Seis fases, de los cimientos a la certificación</h2>
+    <p class="sec-lede">Cada fase cierra con un entregable público. No avances de fase sin publicar el anterior: ese archivo es lo que lee quien revisa tu CV.</p>
+    <div class="phases" id="phases"></div>
+  </section>
+
+  <section id="semanas">
+    <div class="eyebrow">Semana a semana</div>
+    <h2>Tareas, entregable y línea para el CV</h2>
+    <p class="sec-lede">Marca las tareas conforme las termines: cada una queda con su fecha en tu <a href="#historial">historial</a>, que se guarda al instante en este navegador. Abre una semana para ver el detalle y escribir tu bitácora (qué falló, qué aprendiste, qué comando te salvó).</p>
+    <div id="lista-semanas"></div>
+  </section>
+
+  <section id="historial">
+    <div class="eyebrow">Tu avance, día por día</div>
+    <h2>Historial</h2>
+    <p class="sec-lede">Cada tarea que marcas o desmarcas, cada semana que completas y cada vez que escribes en la bitácora queda anotada con su fecha y hora. Se guarda al instante en este navegador; con <b>Exportar progreso</b> descargas una copia con todo el historial.</p>
+    <div class="kpis" id="hist-kpis"></div>
+    <div class="hist-barra">
+      <p class="muted" id="hist-copia"></p>
+      <p class="muted" id="hist-donde"></p>
+      <div class="hist-acciones">
+        <button class="btn" data-accion="exportar">Exportar progreso (.json)</button>
+        <button class="btn" data-accion="csv">Exportar historial (.csv)</button>
+        <button class="btn" id="restaurar" hidden></button>
+      </div>
+    </div>
+    <div id="hist-lista"></div>
+  </section>
+
+  <section id="osi">
+    <div class="eyebrow">Modelo OSI</div>
+    <h2>Qué capa practicas en cada semana</h2>
+    <p class="sec-lede">Para que el modelo OSI no sea sólo teoría: cada capa tiene al menos una práctica con captura de Wireshark o con una configuración que puedas mostrar.</p>
+    <div class="scroll"><table class="tabla">
+      <thead><tr><th>Capa</th><th>Qué practicas</th><th>Semanas</th></tr></thead>
+      <tbody>
+        <tr><td>7 · Aplicación</td><td>DNS, DHCP, HTTP/HTTPS, SMTP, SNMP, RADIUS y las APIs REST/AJAX de tus aplicaciones APEX.</td><td>8, 12, 19, 22</td></tr>
+        <tr><td>6 · Presentación</td><td>Cifrado y certificados TLS, codificación de caracteres, JSON.</td><td>10, 16</td></tr>
+        <tr><td>5 · Sesión</td><td>Sesiones SSH y TLS, autenticación, cookies y sesiones de APEX.</td><td>9, 10, 15</td></tr>
+        <tr><td>4 · Transporte</td><td>TCP y UDP, puertos, el saludo de tres vías, firewalls con estado.</td><td>1, 7, 14</td></tr>
+        <tr><td>3 · Red</td><td>IPv4/IPv6, VLSM, rutas estáticas, OSPF, NAT, ACL y VPN IPsec.</td><td>2, 5, 6, 7, 16</td></tr>
+        <tr><td>2 · Enlace</td><td>Ethernet y MAC, VLAN, STP, port security, 802.1X.</td><td>3, 4, 19</td></tr>
+        <tr><td>1 · Física</td><td>Cableado UTP, crimpado T568B, Wi-Fi 2.4/5/6 GHz y medición de señal.</td><td>1, 17</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="proyectos">
+    <div class="eyebrow">Evidencia</div>
+    <h2>Ocho proyectos que sí puedes mostrar</h2>
+    <p class="sec-lede">Cada uno termina en tres cosas: un repositorio con README, una tarjeta en tu portafolio y una línea en el CV. Los de Packet Tracer pueden subirse como <code>.pkt</code> al módulo Redes de tu portafolio para que la topología se explore en la página.</p>
+    <div class="grid" id="proy"></div>
+  </section>
+
+  <section id="fisico">
+    <div class="eyebrow">Armados físicos</div>
+    <h2>Qué construir con las manos</h2>
+    <p class="sec-lede">No hace falta comprarlo todo: empieza con lo de la prioridad 1 y suma conforme lo pida el plan. Revisa precios y compatibilidad antes de comprar.</p>
+    <div class="grid" id="fis-lista"></div>
+  </section>
+
+  <section id="certs">
+    <div class="eyebrow">Certificaciones</div>
+    <h2>Una a la vez, con fecha de examen</h2>
+    <p class="sec-lede">Mi sugerencia de orden, pensando en tu puesto actual y en tu carrera. Verifica siempre el código del examen, el costo y las promociones vigentes en la página oficial de cada entidad.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">1.ª · semanas 24 a 26</span><h3>Oracle APEX Cloud Developer Professional (1Z0-771)</h3><p>Es la que más se nota en tu trabajo de hoy. El plan ya te hace practicar SQL, seguridad y autorización en APEX; los materiales de Oracle suelen ser gratuitos.</p></div>
+      <div class="card"><span class="tag">2.ª · segundo semestre</span><h3>Cisco CCNA (200-301)</h3><p>Es la credencial clásica de redes. Las semanas 1 a 8 y 16 a 21 son, en la práctica, su laboratorio. Si tu universidad tiene Cisco Networking Academy, aprovéchala.</p></div>
+      <div class="card"><span class="tag">3.ª · después del CCNA</span><h3>CompTIA Security+ (SY0-701)</h3><p>Ordena lo que aprenderás en las semanas 13 a 16 en un temario reconocido por empresas. Hazla cuando tengas ya dos o tres proyectos de seguridad publicados.</p></div>
+    </div>
+  </section>
+
+  <section id="cv">
+    <div class="eyebrow">Tu currículum</div>
+    <h2>Líneas listas para el CV</h2>
+    <p class="sec-lede">Se llenan solas con las semanas que completes. Cópialas, ponles tus cifras reales (cuántos equipos, cuántas VLAN, cuántas pruebas) y enlaza el repositorio o la demo.</p>
+    <div class="card"><ul id="cv-lista"></ul><div><button class="btn" id="cv-copiar">Copiar las líneas</button> <span class="muted" id="cv-estado" role="status"></span></div></div>
+  </section>
+
+  <section id="etica">
+    <div class="eyebrow">Reglas del juego</div>
+    <h2>Ética y alcance</h2>
+    <div class="reglas">
+      <b>Practica seguridad sólo donde tengas permiso.</b>
+      <ul>
+        <li>Usa tu propio laboratorio (máquinas virtuales en red aislada) o plataformas hechas para practicar: TryHackMe, Hack The Box, OverTheWire, picoCTF.</li>
+        <li>No escanees ni pruebes la red o los sistemas de tu trabajo ni de la universidad sin autorización por escrito.</li>
+        <li>No publiques datos reales de tu empresa: ni nombres, ni capturas, ni código. En tu portafolio usa siempre datos ficticios, como en las demos.</li>
+        <li>No subas contraseñas, llaves privadas ni configuraciones con IP o MAC reales a un repositorio público. Usa <code>.gitignore</code> y variables de entorno.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Plan creado el 25 de diciembre de 2026. Ajústalo sin culpa: lo importante es avanzar cada semana y dejar evidencia pública. Tu progreso y tu historial se guardan en este navegador (no en un servidor); exporta una copia de vez en cuando.</div></footer>
+
+<div id="guardado" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* ---------- Datos ---------- */
+const PISTAS = {
+  redes: { n: 'Redes', i: '🌐' },
+  serv:  { n: 'Servidores', i: '🖥️' },
+  seg:   { n: 'Seguridad', i: '🛡️' },
+  apex:  { n: 'APEX y código', i: '🧩' },
+  cv:    { n: 'Portafolio y CV', i: '📌' },
+  fis:   { n: 'Armado físico', i: '🔧' },
+};
+
+const FASES = [
+  { n: 1, t: 'Cimientos: OSI, direccionamiento y capa 2', d: 'Aprendes a leer el tráfico, subnetear sin calculadora y segmentar con VLAN.', s: [1, 4] },
+  { n: 2, t: 'Enrutamiento y servicios de red', d: 'Rutas estáticas, OSPF, NAT, ACL y los servicios que una oficina necesita. Cierra con tu primer proyecto integrador.', s: [5, 8] },
+  { n: 3, t: 'Servidores Linux, contenedores y monitoreo', d: 'Administras un servidor, lo aseguras, lo contenerizas, levantas tu propio APEX y montas un mini centro de monitoreo.', s: [9, 12] },
+  { n: 4, t: 'Ciberseguridad aplicada', d: 'Reconocimiento en tu laboratorio, firewall e IDS, seguridad web y de aplicaciones APEX, y VPN.', s: [13, 16] },
+  { n: 5, t: 'Físico, Wi-Fi e integrador', d: 'Cableado, Wi-Fi, OpenWrt, autenticación 802.1X y el diseño completo de una sucursal segura.', s: [17, 20] },
+  { n: 6, t: 'Automatización, APEX + redes y certificación', d: 'Python para redes, una aplicación APEX de inventario, demo en el portafolio y preparación del examen.', s: [21, 26] },
+];
+
+const T = (p, c, t) => ({ p, c, t });
+
+const SEMANAS = [
+  { f: 1, t: 'Laboratorio base y el modelo OSI en la práctica', h: 9,
+    tareas: [
+      T('redes', 1, 'Instala Packet Tracer (desde Cisco Networking Academy), Wireshark y una herramienta de máquinas virtuales (UTM, VirtualBox o VMware). Comprueba que cada una abre.'),
+      T('redes', 1, 'Dibuja en una hoja la tabla OSI y TCP/IP: capa → unidad de datos → dispositivo → protocolos → herramienta para diagnosticarla.'),
+      T('redes', 1, 'Captura con Wireshark un <code>ping</code>, una consulta DNS y la carga de una página HTTP desde tu propia máquina. Marca en cada paquete qué capa estás viendo.'),
+      T('redes', 0, 'En Packet Tracer arma 2 PC + 1 switch + 1 router y haz ping de punta a punta. Mira el modo Simulation para ver cómo el paquete baja y sube por las capas.'),
+      T('cv', 1, 'Crea en GitHub el repositorio <code>redes-lab</code> (una carpeta por semana) y sube un README con este plan.'),
+      T('apex', 0, 'Escribe 5 líneas sobre cómo viaja una petición AJAX de una de tus páginas APEX (navegador → ORDS → base de datos → JSON de vuelta). Es el mismo OSI aplicado a tu trabajo.'),
+    ],
+    e: 'Repositorio <code>redes-lab</code>, hoja “OSI en una página” y 3 capturas de Wireshark etiquetadas (sin datos personales).',
+    cv: 'Análisis de tráfico con Wireshark relacionando cada paquete con el modelo OSI.',
+    r: ['Cisco Networking Academy: Networking Basics y Packet Tracer', 'Guía del usuario de Wireshark (wireshark.org/docs)', 'Professor Messer, Network+ (YouTube, gratis)'] },
+
+  { f: 1, t: 'Direccionamiento IPv4, VLSM y tu primer programa de redes', h: 9,
+    tareas: [
+      T('redes', 1, 'Resuelve 15 ejercicios de subnetting (red, broadcast, rango y máscara) hasta hacerlos sin calculadora en menos de un minuto.'),
+      T('redes', 1, 'Packet Tracer: diseña una oficina con áreas de 60, 25 y 12 equipos más enlaces punto a punto usando VLSM. Documenta la tabla de direccionamiento.'),
+      T('apex', 1, 'Escribe en Python (módulo <code>ipaddress</code>) una calculadora VLSM: recibe una red y los hosts por área y devuelve la tabla. Súbela a GitHub con pruebas.'),
+      T('redes', 0, 'Aprende lo básico de IPv6 (forma de la dirección, link-local, SLAAC) y configúralo entre dos routers de Packet Tracer.'),
+      T('cv', 0, 'Sube el <code>.pkt</code> al módulo Redes de tu portafolio con una descripción corta.'),
+    ],
+    e: 'Herramienta <code>vlsm-calc</code> en Python con pruebas y laboratorio de Packet Tracer con su tabla de direccionamiento.',
+    cv: 'Diseño de direccionamiento VLSM e IPv6; herramienta en Python que automatiza el cálculo de subredes.',
+    r: ['Jeremy’s IT Lab: CCNA 200-301 (YouTube, gratis)', 'Documentación del módulo <code>ipaddress</code> de Python'] },
+
+  { f: 1, t: 'Switching: VLAN, troncales y enrutamiento entre VLAN', h: 9,
+    tareas: [
+      T('redes', 1, 'Packet Tracer: crea 3 VLAN (Ventas, TI, Invitados), una troncal 802.1Q entre 2 switches y router-on-a-stick para que se comuniquen.'),
+      T('redes', 1, 'Verifica con <code>show vlan brief</code>, <code>show interfaces trunk</code> y <code>show mac address-table</code>; pega las salidas en el README.'),
+      T('seg', 0, 'Estudia el “VLAN hopping”: por qué se apaga DTP y se usa una VLAN nativa distinta. Aplícalo en tu laboratorio.'),
+      T('fis', 0, 'Si ya tienes un switch administrable, repite 2 VLAN en físico (PC ↔ switch ↔ router o Raspberry Pi) y haz ping entre ellas.'),
+      T('cv', 1, 'Empieza tu bitácora: anota qué falló y cómo lo diagnosticaste. Es lo que se pregunta en las entrevistas.'),
+    ],
+    e: 'Laboratorio “Inter-VLAN” con configuraciones y salidas <code>show</code>.',
+    cv: 'Segmentación de red con VLAN, troncales 802.1Q y enrutamiento entre VLAN.',
+    r: ['Cisco Networking Academy: Switching, Routing and Wireless Essentials'] },
+
+  { f: 1, t: 'Capa 2 robusta y segura · Revisión 1', h: 9,
+    tareas: [
+      T('redes', 1, 'STP/RSTP: provoca un bucle, observa el bloqueo y define quién es el root bridge. Configura EtherChannel entre 2 switches.'),
+      T('seg', 1, 'Port security (máximo 2 MAC, violación en shutdown), DHCP snooping y BPDU guard. Intenta un “DHCP falso” y documenta cómo lo detiene la red.'),
+      T('redes', 0, 'Dibuja el laboratorio en draw.io y arma una tabla de pruebas: prueba → resultado esperado → resultado real.'),
+      T('apex', 1, 'En APEX crea un esquema de autorización que valide en el servidor la acción “Aprobar”. Mismo principio que port security: no confíes en lo que manda el cliente.'),
+      T('cv', 1, 'Revisión 1: ordena el repositorio, escribe el README de cada laboratorio con captura de la topología y publica un post corto en LinkedIn con lo aprendido.'),
+    ],
+    e: 'Laboratorio “Capa 2 segura”, diagrama y una publicación en LinkedIn.',
+    cv: 'Endurecimiento de capa 2: STP, EtherChannel, port security y DHCP snooping.',
+    r: ['draw.io (diagrams.net), gratis', 'Cisco Networking Academy: STP y seguridad de capa 2'] },
+
+  { f: 2, t: 'Enrutamiento estático y diseño de una sucursal', h: 9,
+    tareas: [
+      T('redes', 1, 'Topología de 3 routers: rutas estáticas, ruta por defecto y ruta flotante de respaldo. Apaga un enlace y comprueba el cambio automático.'),
+      T('redes', 1, 'Practica <code>traceroute</code>/<code>tracert</code> y explica en el README el camino salto a salto.'),
+      T('serv', 1, 'En una VM con Ubuntu Server configura IP estática con Netplan y activa el reenvío de paquetes (<code>ip_forward</code>) para que funcione como router entre dos redes virtuales.'),
+      T('seg', 0, 'Investiga qué información revela <code>traceroute</code> y cómo la oculta un firewall.'),
+      T('cv', 0, 'Empieza tu hoja de comandos propia (IOS y Linux): los que más usas, con un ejemplo cada uno.'),
+    ],
+    e: 'Laboratorio de enrutamiento estático con respaldo y tu hoja de comandos.',
+    cv: 'Enrutamiento estático con rutas de respaldo; Linux como router.',
+    r: ['Documentación de Netplan (netplan.io)'] },
+
+  { f: 2, t: 'OSPF', h: 9,
+    tareas: [
+      T('redes', 1, 'OSPF de un área con 4 routers; cambia costos para forzar la ruta y activa autenticación.'),
+      T('redes', 1, 'OSPF multiárea (área 0 y dos áreas) con resumen de rutas.'),
+      T('apex', 1, 'SQL avanzado para APEX: funciones analíticas (<code>ROW_NUMBER</code>, <code>LAG</code>), <code>MERGE</code> y <code>JSON_TABLE</code>. Resuelve 10 ejercicios en Oracle LiveSQL.'),
+      T('serv', 0, 'Opcional: FRRouting en 2 VMs Linux hablando OSPF entre sí.'),
+      T('cv', 0, 'Sube el laboratorio a GitHub con la configuración de cada router en su propio archivo.'),
+    ],
+    e: 'Laboratorio OSPF (1 y 2 áreas) con autenticación.',
+    cv: 'Diseño y configuración de OSPF multiárea con autenticación.',
+    r: ['Oracle LiveSQL (livesql.oracle.com)', 'Documentación de FRRouting'] },
+
+  { f: 2, t: 'NAT, PAT y listas de control de acceso', h: 9,
+    tareas: [
+      T('redes', 1, 'Configura PAT para la salida a “Internet” (un router ISP simulado) y NAT estático para publicar un servidor.'),
+      T('seg', 1, 'ACL extendidas: permite web hacia la DMZ, bloquea Invitados hacia TI y registra los intentos (<code>log</code>). Pruébalo en modo Simulation.'),
+      T('redes', 0, 'Explica en el README por qué cada regla está en esa interfaz y en ese sentido (in/out).'),
+      T('fis', 1, 'Haz el inventario de tu red real (dispositivos, MAC, IP, ubicación) en una hoja de cálculo. Lo vas a necesitar en la semana 22.'),
+    ],
+    e: 'Laboratorio NAT + ACL con DMZ, tabla de reglas y pruebas, más el inventario de tu red.',
+    cv: 'NAT/PAT y filtrado con ACL extendidas; zona desmilitarizada (DMZ).',
+    r: ['Cisco Networking Academy: ACL y NAT'] },
+
+  { f: 2, t: 'Servicios de red · Proyecto 1: oficina pequeña', h: 10,
+    tareas: [
+      T('redes', 1, 'Packet Tracer: DHCP (varios pools y relay), DNS, HTTP/HTTPS y correo en una misma topología.'),
+      T('serv', 1, 'Linux: monta DHCP y DNS con <code>dnsmasq</code> en una VM y haz que una segunda VM reciba IP y resuelva <code>oficina.lan</code>.'),
+      T('cv', 1, 'Proyecto 1 “Oficina pequeña”: VLAN + inter-VLAN + OSPF + NAT + ACL + servicios. Empaquétalo con el <code>.pkt</code>, un diagrama, la tabla de direccionamiento, las pruebas y un video de 2 minutos.'),
+      T('cv', 0, 'Súbelo al portafolio con topología explorable (módulo Redes).'),
+    ],
+    e: 'Proyecto 1 publicado (repositorio + portafolio + video).',
+    cv: 'Diseño e implementación (simulada) de una red de oficina con VLAN, OSPF, NAT, ACL y servicios DHCP/DNS/HTTP.',
+    r: ['Documentación de dnsmasq'] },
+
+  { f: 3, t: 'Linux para administrar servidores', h: 9,
+    tareas: [
+      T('serv', 1, 'Instala Ubuntu Server (VM o mini PC). Crea usuarios y grupos, trabaja permisos (<code>chmod</code>, <code>chown</code>, ACL) y <code>sudo</code> con mínimos privilegios.'),
+      T('serv', 1, 'SSH con llaves en vez de contraseña; desactiva el acceso de root y por contraseña; instala <code>fail2ban</code>.'),
+      T('seg', 1, 'Firewall con <code>ufw</code> o <code>nftables</code>: sólo 22, 80 y 443. Compruébalo con <code>nmap</code> desde otra VM tuya.'),
+      T('serv', 0, 'Logs: <code>journalctl</code> y <code>/var/log/auth.log</code>. Escribe un script de bash que cuente los intentos fallidos de SSH por IP.'),
+      T('apex', 0, 'Haz el mismo conteo en Python y grafícalo con matplotlib.'),
+    ],
+    e: 'Tu lista de endurecimiento (hardening) de Linux y 2 scripts de análisis de logs.',
+    cv: 'Administración de servidores Linux: usuarios, SSH con llaves, firewall y análisis de logs.',
+    r: ['OverTheWire: Bandit (práctica de línea de comandos y SSH)', 'Linux Journey (linuxjourney.com)'] },
+
+  { f: 3, t: 'Servidor web, proxy inverso y TLS', h: 9,
+    tareas: [
+      T('serv', 1, 'Instala nginx y sirve una página estática (puedes servir una copia de tu portafolio dentro de tu red).'),
+      T('serv', 1, 'TLS: crea una autoridad certificadora local con <code>mkcert</code> y activa HTTPS. Entiende la cadena de certificados con <code>openssl s_client</code>.'),
+      T('redes', 0, 'Con Wireshark compara HTTP y HTTPS: qué se ve y qué no. Captura el saludo (handshake) de TLS.'),
+      T('seg', 1, 'Agrega cabeceras de seguridad en nginx (HSTS, CSP, X-Content-Type-Options) y compruébalas con <code>curl -I</code>. Pruébalo sólo en sitios tuyos.'),
+      T('cv', 0, 'Escribe una página “Cómo monté y aseguré mi servidor web”.'),
+    ],
+    e: 'Servidor web con HTTPS local y su guía.',
+    cv: 'Despliegue de servidor web con nginx, TLS y cabeceras de seguridad.',
+    r: ['Documentación de nginx (nginx.org/en/docs)', 'mkcert (github.com/FiloSottile/mkcert)'] },
+
+  { f: 3, t: 'Contenedores y tu propio APEX local', h: 9,
+    tareas: [
+      T('serv', 1, 'Instala Docker y levanta con Compose algo útil: Pi-hole o AdGuard Home y Uptime Kuma.'),
+      T('apex', 1, 'Levanta Oracle Database Free con ORDS y APEX (en contenedores) o, si tu equipo no corre la imagen, crea un espacio de trabajo gratuito en apex.oracle.com. Construye tu primera aplicación propia desde cero.'),
+      T('serv', 0, 'Aprende <code>docker compose</code>, volúmenes y redes. Documenta qué puertos expone cada contenedor y por qué.'),
+      T('seg', 0, 'Escanea tus imágenes con <code>trivy</code> y corrige lo crítico.'),
+    ],
+    e: 'Tu <code>docker-compose.yml</code> del laboratorio y una app APEX local con un tablero y una cuadrícula.',
+    cv: 'Contenedores con Docker Compose; entorno propio de desarrollo Oracle APEX.',
+    r: ['Docker Docs (docs.docker.com)', 'Oracle APEX (apex.oracle.com)', 'Trivy (aquasecurity.github.io/trivy)'] },
+
+  { f: 3, t: 'Monitoreo: tu mini centro de operaciones · Revisión 2', h: 9,
+    tareas: [
+      T('serv', 1, 'Instala Zabbix (o Prometheus + Grafana) en contenedores y monitorea 2 VMs y el router de casa por SNMP o ping.'),
+      T('redes', 1, 'Activa SNMP v2c en un router de Packet Tracer y SNMP v3 en Linux (<code>snmpd</code>). Usa <code>snmpwalk</code> para leer las interfaces.'),
+      T('seg', 0, 'Crea 3 alertas (CPU, disco, host caído) y un reporte semanal.'),
+      T('apex', 1, 'Diseña en papel las tablas del “Inventario de red” que construirás en la semana 22 (dispositivo, interfaz, IP, VLAN, ubicación, estado).'),
+      T('cv', 1, 'Revisión 2: captura del tablero y README “Qué monitoreo y por qué”.'),
+    ],
+    e: 'Tablero de monitoreo con alertas y diagrama de datos del inventario.',
+    cv: 'Monitoreo de infraestructura con Zabbix/Grafana (SNMP y alertas).',
+    r: ['Documentación de Zabbix', 'Documentación de Grafana'] },
+
+  { f: 4, t: 'Fundamentos de ciberseguridad y reconocimiento (sólo en tu laboratorio)', h: 9,
+    tareas: [
+      T('seg', 1, 'Termina el recorrido “Pre Security” de TryHackMe (gratis) o “Introduction to Cybersecurity” de NetAcad.'),
+      T('seg', 1, 'Usa <code>nmap</code> SÓLO contra tus VMs: descubrimiento de equipos, puertos y versiones. Compara con lo que ves en Wireshark.'),
+      T('seg', 1, 'Haz el modelo de amenazas (STRIDE) de una de las demos de tu portafolio en una página: activos, actores, amenazas y controles.'),
+      T('serv', 0, 'Instala Kali o Parrot en una VM con red aislada (sólo anfitrión).'),
+      T('cv', 0, 'Resume en 3 párrafos un CVE reciente: qué es, a quién afecta y cómo se mitiga.'),
+    ],
+    e: 'Modelo de amenazas, resumen de un CVE y reporte de <code>nmap</code> de tu laboratorio.',
+    cv: 'Modelado de amenazas (STRIDE) y reconocimiento en laboratorio aislado con nmap.',
+    r: ['TryHackMe: Pre Security', 'OWASP Threat Modeling', 'Documentación de nmap (nmap.org)'] },
+
+  { f: 4, t: 'Firewall e IDS', h: 9,
+    tareas: [
+      T('seg', 1, 'Monta pfSense u OPNsense en una VM con 3 interfaces (WAN, LAN y DMZ) y define reglas por zona.'),
+      T('seg', 1, 'Activa Suricata (o Snort) y genera alertas con tráfico de prueba contra tus propias VMs.'),
+      T('redes', 0, 'Reproduce la misma segmentación LAN/DMZ en Packet Tracer y compara.'),
+      T('fis', 0, 'Si tienes un mini PC con 2 puertos de red (o un adaptador USB-Ethernet), lleva el firewall a físico.'),
+      T('cv', 1, 'Documenta el diagrama de zonas y la matriz de reglas: qué zona habla con cuál y por qué.'),
+    ],
+    e: 'Laboratorio de firewall e IDS con matriz de reglas y 3 alertas explicadas.',
+    cv: 'Segmentación con firewall (pfSense/OPNsense) e IDS con Suricata.',
+    r: ['Documentación de pfSense y OPNsense', 'Documentación de Suricata'] },
+
+  { f: 4, t: 'Seguridad web y de aplicaciones APEX', h: 9,
+    tareas: [
+      T('seg', 1, 'OWASP Top 10: practica con OWASP Juice Shop o DVWA corriendo en Docker, sólo en tu equipo.'),
+      T('apex', 1, 'Revisa una de tus aplicaciones con esta lista: escape de caracteres en la salida, variables bind en lugar de concatenar SQL, <code>DBMS_ASSERT</code> en SQL dinámico, esquemas de autorización, validaciones en servidor y manipulación de URL/sesión.'),
+      T('apex', 1, 'Escribe una “Lista de seguridad para APEX” genérica (sin datos de ninguna empresa) y publícala en el portafolio como nota.'),
+      T('seg', 0, 'Prueba un XSS reflejado y una inyección SQL en Juice Shop y explica cómo se previenen en PL/SQL.'),
+    ],
+    e: 'Lista de seguridad para APEX (pública y genérica).',
+    cv: 'Revisión de seguridad de aplicaciones Oracle APEX: escape de salida, variables bind, autorización y validaciones en servidor.',
+    r: ['OWASP Top 10 y OWASP Juice Shop (owasp.org)', 'Guía de seguridad de Oracle APEX (docs.oracle.com)'] },
+
+  { f: 4, t: 'VPN y acceso seguro · Revisión 3', h: 9,
+    tareas: [
+      T('redes', 1, 'Packet Tracer: VPN de sitio a sitio con IPsec (o GRE sobre IPsec) entre dos sucursales. En los routers 2911 activa antes el paquete <code>securityk9</code>.'),
+      T('serv', 1, 'WireGuard entre 2 VMs (o una VM y tu teléfono): llaves, rutas permitidas y prueba de aislamiento.'),
+      T('seg', 1, 'Activa verificación en dos pasos en GitHub, correo y LinkedIn, y usa un gestor de contraseñas.'),
+      T('cv', 1, 'Revisión 3: comprueba que cada carpeta de tus repositorios tenga README, diagrama y pruebas. Pide a alguien que lo lea y anota qué no entendió.'),
+    ],
+    e: 'VPN de sitio a sitio (Packet Tracer) y WireGuard (real) documentados.',
+    cv: 'VPN IPsec de sitio a sitio y WireGuard para acceso remoto seguro.',
+    r: ['Inicio rápido de WireGuard (wireguard.com/quickstart)'] },
+
+  { f: 5, t: 'Cableado estructurado y Wi-Fi (físico)', h: 9,
+    tareas: [
+      T('fis', 1, 'Practica el crimpado T568B: 5 cables, pruébalos con el probador y rotula cada extremo.'),
+      T('fis', 1, 'Mide el Wi-Fi de tu casa u oficina (NetSpot gratuito, Wi-Fi Analyzer o la app de tu router): canales, intensidad y zonas muertas. Dibuja un mapa de calor a mano.'),
+      T('redes', 0, 'Estudia 2.4, 5 y 6 GHz, canales sin traslape, WPA2/WPA3 y roaming.'),
+      T('seg', 0, 'Endurece el router doméstico: firmware actualizado, WPS apagado y una red de invitados separada.'),
+      T('cv', 1, 'Toma fotos del proceso (cables rotulados, mapa de calor) para el portafolio.'),
+    ],
+    e: 'Mapa de Wi-Fi, plan de mejora y fotos del cableado.',
+    cv: 'Cableado estructurado (T568B) y estudio de cobertura Wi-Fi con plan de mejora.',
+    r: ['Cisco Networking Academy: Wireless', 'NetSpot (versión gratuita)'] },
+
+  { f: 5, t: 'OpenWrt y segmentación real en casa', h: 9,
+    tareas: [
+      T('fis', 1, 'Si tienes un router compatible, instala OpenWrt; si no, usa un Raspberry Pi o un mini PC con 2 interfaces.'),
+      T('redes', 1, 'Crea redes Wi-Fi por VLAN (LAN, IoT e Invitados) con reglas de firewall entre zonas.'),
+      T('seg', 1, 'Comprueba que un dispositivo del segmento Invitados o IoT no alcanza tu PC (<code>nmap</code> desde ese segmento).'),
+      T('serv', 0, 'Instala un DNS filtrante (Pi-hole o AdGuard Home) y repártelo por DHCP.'),
+      T('cv', 0, 'Registra la topología real con un diagrama y una tabla de VLAN y SSID.'),
+    ],
+    e: 'Red doméstica segmentada y documentada.',
+    cv: 'Segmentación de red doméstica con OpenWrt: VLAN, SSID por zona y reglas de firewall.',
+    r: ['Documentación de OpenWrt (openwrt.org)'] },
+
+  { f: 5, t: 'Autenticación en la red: AAA, 802.1X y RADIUS', h: 9,
+    tareas: [
+      T('redes', 1, 'Packet Tracer: AAA con servidor RADIUS para el inicio de sesión de administradores y, si tu versión lo soporta, WPA2-Enterprise.'),
+      T('serv', 1, 'FreeRADIUS en Linux con 2 usuarios de prueba. Compruébalo con <code>radtest</code>.'),
+      T('seg', 0, 'Mínimo privilegio: separa tu cuenta de administración de la de uso diario.'),
+      T('apex', 1, 'En APEX, implementa roles en una tabla (administrador y consulta) y úsalos para mostrar u ocultar opciones del menú de tres puntos, validando de nuevo en el servidor.'),
+      T('cv', 0, 'Escribe la matriz “quién puede qué” de tu laboratorio.'),
+    ],
+    e: 'Laboratorio AAA/RADIUS y matriz de accesos.',
+    cv: 'Autenticación centralizada con RADIUS y control de acceso por roles.',
+    r: ['Wiki de FreeRADIUS'] },
+
+  { f: 5, t: 'Proyecto 2: red corporativa segura de una sucursal', h: 10,
+    tareas: [
+      T('redes', 1, 'Define los requisitos (50 usuarios, 3 áreas, servidores, invitados y 2 enlaces). Haz el plan de direccionamiento, VLAN, enrutamiento, NAT, ACL y VPN hacia la casa matriz.'),
+      T('seg', 1, 'Escribe una política de seguridad de una página: segmentación, contraseñas, respaldos, registros y respuesta a incidentes.'),
+      T('cv', 1, 'Haz la lista de materiales y un presupuesto estimado (equipos, cableado y licencias) en una hoja de cálculo.'),
+      T('redes', 1, 'Impleméntalo en Packet Tracer y valídalo con una tabla de pruebas.'),
+      T('cv', 0, 'Prepara 5 diapositivas como si lo presentaras a un cliente.'),
+    ],
+    e: 'Proyecto 2: documento, <code>.pkt</code> y presentación.',
+    cv: 'Diseño de red corporativa segura para una sucursal: segmentación, VPN, ACL, lista de materiales y presupuesto.',
+    r: ['Tu propio Proyecto 1 (reutiliza lo que ya funciona)'] },
+
+  { f: 6, t: 'Automatización de redes con Python', h: 9,
+    tareas: [
+      T('apex', 1, 'Python con <code>paramiko</code> o <code>netmiko</code>: conéctate por SSH a tus VMs (y a un equipo Cisco real o emulado) y ejecuta comandos.'),
+      T('redes', 1, 'Script <code>backup-config.py</code>: lee una lista de dispositivos (YAML), guarda la configuración con fecha en una carpeta Git.'),
+      T('seg', 1, 'No guardes contraseñas en el código: usa variables de entorno o <code>getpass</code> y agrega un <code>.gitignore</code>.'),
+      T('serv', 0, 'Programa el script con <code>cron</code> o un <code>systemd timer</code> en tu servidor.'),
+      T('fis', 0, 'Opcional: consigue un switch o router Cisco usado y barato para practicar con consola real (cable USB-serial).'),
+    ],
+    e: 'Repositorio <code>net-automation</code> con respaldo de configuraciones y README.',
+    cv: 'Automatización de respaldos de configuración con Python (SSH) y control de versiones con Git.',
+    r: ['Netmiko (github.com/ktbyers/netmiko)', 'Documentación de Paramiko'] },
+
+  { f: 6, t: 'Proyecto 3 (APEX + redes): inventario de red', h: 10,
+    tareas: [
+      T('apex', 1, 'Crea una aplicación APEX “Inventario de red”: dispositivos, interfaces, VLAN, ubicación, estado y responsable (usa el diseño de la semana 12).'),
+      T('apex', 1, 'Carga datos desde tus scripts (CSV o REST): el inventario de la semana 7 y la salida de nmap o SNMP.'),
+      T('apex', 0, 'Agrega un tablero con gráficos: dispositivos por VLAN, equipos caídos en las últimas 24 h y firmware desactualizado.'),
+      T('seg', 1, 'Aplica a esta app tu lista de seguridad de la semana 15 y anota los hallazgos.'),
+      T('cv', 1, 'Graba un video de 2 a 3 minutos mostrando la aplicación (con datos ficticios).'),
+    ],
+    e: 'App APEX “Inventario de red” con datos ficticios y su video.',
+    cv: 'Aplicación Oracle APEX para inventario y disponibilidad de red, alimentada por scripts en Python.',
+    r: ['Documentación de Oracle APEX (docs.oracle.com)'] },
+
+  { f: 6, t: 'Demo en el portafolio y cierre del proyecto integrador', h: 9,
+    tareas: [
+      T('apex', 1, 'Convierte el inventario en una demo del portafolio con datos ficticios, igual que las demos existentes: <code>model.ts</code> con pruebas y <code>ui.ts</code>.'),
+      T('cv', 1, 'Agrega el proyecto al portafolio con su sección “En cifras” y “Lo que me llevo”, y sube las imágenes.'),
+      T('redes', 0, 'Escribe un runbook de operación: qué hacer si cae el enlace, si cae el DNS o si se llena un disco.'),
+      T('seg', 0, 'Escribe un plan de respuesta a incidentes de una página: detectar, contener, erradicar, recuperar y aprender.'),
+    ],
+    e: 'Demo publicada en el portafolio, runbook y plan de respuesta a incidentes.',
+    cv: 'Demo interactiva en TypeScript de un inventario de red, con pruebas automatizadas.',
+    r: ['Tu portafolio: carpeta <code>web/src/demos</code> y el README'] },
+
+  { f: 6, t: 'Certificación: preparación dirigida', h: 9,
+    tareas: [
+      T('cv', 1, 'Elige UNA certificación principal para este semestre (mi sugerencia: Oracle APEX Cloud Developer Professional) y reserva la fecha del examen.'),
+      T('apex', 1, 'Haz un simulacro diagnóstico y anota los temas más flojos.'),
+      T('redes', 0, 'Rehaz 3 laboratorios clave (VLAN, OSPF, NAT/ACL) sin mirar tus notas.'),
+      T('cv', 1, 'Actualiza LinkedIn: titular, “Acerca de” y los 5 proyectos más fuertes con enlaces.'),
+    ],
+    e: 'Plan de estudio con fecha de examen y LinkedIn actualizado.',
+    cv: 'Titular y resumen profesional con la doble especialidad: Oracle APEX/PL-SQL y redes.',
+    r: ['Oracle Learning Library (APEX)', 'Sitio oficial de la certificación elegida'] },
+
+  { f: 6, t: 'Simulacros y repaso', h: 9,
+    tareas: [
+      T('cv', 1, 'Haz 2 simulacros completos con tiempo y repasa cada error en una libreta.'),
+      T('redes', 1, 'Laboratorio sorpresa: pídele a alguien que rompa 3 cosas en tu laboratorio y arréglalas en 30 minutos.'),
+      T('cv', 1, 'Escribe una versión nueva del CV de una página: lo más fuerte arriba y con cifras reales.'),
+      T('apex', 0, 'Dedica una hora a los temas flojos del simulacro, con un ejercicio práctico por tema.'),
+    ],
+    e: 'CV versión 2 y registro de simulacros.',
+    cv: 'CV de una página con proyectos verificables (enlaces a repositorios y a demos).',
+    r: ['Tu libreta de errores'] },
+
+  { f: 6, t: 'Examen, balance y siguiente etapa', h: 8,
+    tareas: [
+      T('cv', 1, 'Presenta el examen (o el simulacro final si todavía no es la fecha).'),
+      T('cv', 1, 'Balance: qué aprendiste, qué evidencia publicaste y qué falta. Escribe el plan del siguiente semestre.'),
+      T('cv', 0, 'Publica “Un semestre de laboratorios”: un resumen con enlaces a todo lo que hiciste.'),
+      T('redes', 0, 'Elige tu próxima meta de redes: segunda certificación, un laboratorio con equipo real o un proyecto de inalámbricos.'),
+    ],
+    e: 'Resultado del examen y balance público del semestre.',
+    cv: 'Certificación obtenida y portafolio con laboratorios y proyectos documentados.',
+    r: ['Tu plan del siguiente semestre'] },
+];
+
+const PROYECTOS = [
+  ['Semanas 1–8', 'Proyecto 1 · Oficina pequeña', 'Red completa en Packet Tracer con VLAN, OSPF, NAT, ACL, DHCP, DNS y HTTP. Incluye diagrama, pruebas y video corto.', 'Repositorio + topología explorable en tu portafolio.'],
+  ['Semanas 9–12', 'Servidor casero con HTTPS y monitoreo', 'Ubuntu Server asegurado, nginx con TLS local, contenedores con Docker Compose y tablero de Zabbix o Grafana.', 'README con diagrama + capturas del tablero.'],
+  ['Semanas 13–14', 'Laboratorio de ciberseguridad', 'Firewall con zonas, IDS con alertas y reconocimiento con nmap, todo en red aislada.', 'Matriz de reglas + 3 alertas explicadas.'],
+  ['Semana 15', 'Lista de seguridad para APEX', 'Una lista práctica y genérica para revisar aplicaciones Oracle APEX (escape, binds, autorización, validaciones).', 'Nota pública en el portafolio.'],
+  ['Semanas 17–18', 'Red doméstica segmentada', 'OpenWrt con VLAN, SSID por zona y DNS filtrante. Es tu primer armado físico documentado.', 'Fotos + diagrama + tabla de VLAN.'],
+  ['Semana 20', 'Proyecto 2 · Sucursal segura', 'Diseño completo con requisitos, VPN, política de seguridad, lista de materiales y presupuesto.', 'Documento + .pkt + 5 diapositivas.'],
+  ['Semana 21', 'Repositorio net-automation', 'Python que respalda configuraciones de red a Git con control de errores y sin contraseñas en el código.', 'Repositorio con README.'],
+  ['Semanas 22–23', 'Proyecto 3 · Inventario de red (APEX)', 'La unión de tus dos perfiles: una aplicación APEX alimentada por scripts de redes, con su demo en el portafolio.', 'App + demo interactiva + video.'],
+];
+
+const FISICO = [
+  ['Prioridad 1 · antes de la semana 3', 'Mini laboratorio de red', ['Switch administrable económico con VLAN 802.1Q', 'Cable de consola USB a serial', 'Crimpadora RJ45, probador de cables y cable UTP Cat6']],
+  ['Prioridad 1 · semana 9', 'Servidor casero', ['Raspberry Pi 4/5 o un mini PC (también sirve una computadora vieja)', 'Tarjeta o disco SSD y una fuente confiable', 'Cable de red y regleta con protección']],
+  ['Prioridad 2 · semana 14', 'Firewall físico', ['Mini PC con 2 puertos de red o adaptador USB-Ethernet', 'Imagen de pfSense u OPNsense en una memoria USB']],
+  ['Prioridad 2 · semana 17', 'Cableado y rotulado', ['5 cables crimpados y probados, rotulados en ambos extremos', 'Etiquetas, velcro y una regla de colores para cables']],
+  ['Prioridad 2 · semana 18', 'Router con OpenWrt', ['Router compatible con OpenWrt (revisa su lista de hardware)', 'Respaldo del firmware original antes de instalar']],
+  ['Opcional · semana 21', 'Equipo Cisco de segunda mano', ['Switch o router usado para consola real', 'Cable USB a serial y un programa de terminal (picocom, PuTTY)']],
+  ['Opcional · extras de telecomunicaciones', 'Radio y sensores', ['RTL-SDR para ver el espectro (FM, ADS-B) y entender la modulación', 'ESP32 enviando datos por MQTT a tu tablero de Grafana']],
+];
+
+/* ---------- Estado ---------- */
+const KEY = 'plan-crecimiento-2027-v1';
+const KEY_RESPALDO = KEY + '-respaldo';   // una sola copia del estado anterior a un reinicio, una importación o una restauración
+const MAX_EVENTOS = 3000;
+const DIA = 86400000;
+const BASE = { inicio: '2027-01-04', hechas: {}, notas: {}, minimo: false, filtro: 'todas', historial: [], ultimoExport: null };
+let persiste = true;
+const esNum = (v) => typeof v === 'number' && Number.isFinite(v);
+const entre = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
+
+// Un evento del historial: { ts, k: 't' (tarea) | 's' (semana) | 'n' (bitácora), ... }. Se copia campo por campo.
+function eventoValido(e) {
+  if (!e || typeof e !== 'object' || !esNum(e.ts) || e.ts <= 0) return null;
+  if (e.k === 't' && entre(e.s, 1, 99) && entre(e.i, 0, 99)) return { ts: e.ts, k: 't', s: e.s, i: e.i, on: e.on ? 1 : 0, x: typeof e.x === 'string' ? e.x.slice(0, 140) : '' };
+  if (e.k === 's' && entre(e.s, 1, 99)) return { ts: e.ts, k: 's', s: e.s, on: e.on ? 1 : 0, m: e.m ? 1 : 0 };
+  if (e.k === 'n' && entre(e.s, 1, 99)) return { ts: e.ts, k: 'n', s: e.s, n: entre(e.n, 0, 1e7) ? e.n : 0 };
+  return null;
+}
+
+/** Deja un estado válido venga de donde venga: este navegador, un archivo importado o una versión anterior del plan. */
+function normalizar(s) {
+  const o = { ...BASE, hechas: {}, notas: {}, historial: [] };
+  if (!s || typeof s !== 'object') return o;
+  if (typeof s.inicio === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.inicio) && !Number.isNaN(Date.parse(s.inicio))) o.inicio = s.inicio;
+  if (s.hechas && typeof s.hechas === 'object') {
+    // el valor es la marca de tiempo en que se completó; 1 = hecha antes de que el plan guardara fechas
+    for (const [k, v] of Object.entries(s.hechas)) if (/^w\d{1,2}-t\d{1,2}$/.test(k) && v) o.hechas[k] = esNum(v) && v > 1 ? v : 1;
+  }
+  if (s.notas && typeof s.notas === 'object') {
+    for (const [k, v] of Object.entries(s.notas)) if (/^\d{1,2}$/.test(k) && typeof v === 'string') o.notas[k] = v.slice(0, 20000);
+  }
+  o.minimo = s.minimo === true;
+  o.filtro = typeof s.filtro === 'string' && (s.filtro === 'todas' || Object.keys(PISTAS).includes(s.filtro)) ? s.filtro : 'todas';
+  if (Array.isArray(s.historial)) o.historial = s.historial.map(eventoValido).filter(Boolean).sort((a, b) => a.ts - b.ts).slice(-MAX_EVENTOS);
+  o.ultimoExport = esNum(s.ultimoExport) && s.ultimoExport > 0 ? s.ultimoExport : null;
+  return o;
+}
+
+function cargar() {
+  let crudo = null;
+  try { crudo = localStorage.getItem(KEY); } catch { persiste = false; return normalizar(null); }
+  if (!crudo) return normalizar(null);
+  try { return normalizar(JSON.parse(crudo)); } catch {
+    // dato ilegible: se conserva aparte antes de que un guardado nuevo lo pise
+    try { localStorage.setItem(KEY + '-corrupto', crudo); } catch { /* no hay dónde copiarlo */ }
+    return normalizar(null);
+  }
+}
+const estado = cargar();
+
+function guardar() {
+  try { localStorage.setItem(KEY, JSON.stringify(estado)); persiste = true; avisarGuardado(); }
+  catch { persiste = false; avisarGuardado('No se pudo guardar en este navegador', true); }
+  mostrarAviso();
+}
+function mostrarAviso() { document.getElementById('aviso').style.display = persiste ? 'none' : 'block'; }
+let temporizadorAviso;
+function avisarGuardado(texto, error) {
+  const el = document.getElementById('guardado'); if (!el) return;
+  el.textContent = texto || 'Guardado · ' + hora(new Date());
+  el.classList.toggle('error', !!error); el.classList.add('visible');
+  clearTimeout(temporizadorAviso); temporizadorAviso = setTimeout(() => el.classList.remove('visible'), error ? 6000 : 2200);
+}
+
+/* Copia de una sola ranura del estado actual: protege el historial de un reinicio o una importación por error. */
+function respaldarPrevio() {
+  try { localStorage.setItem(KEY_RESPALDO, JSON.stringify({ guardado: Date.now(), estado })); return true; } catch { return false; }
+}
+function leerRespaldo() {
+  try { const r = JSON.parse(localStorage.getItem(KEY_RESPALDO) || 'null'); return r && typeof r === 'object' && r.estado && esNum(r.guardado) ? r : null; } catch { return null; }
+}
+const hayProgreso = () => Object.keys(estado.hechas).length > 0 || estado.historial.length > 0 || Object.values(estado.notas).some((t) => t.trim());
+/** Reinicio, importación o restauración: antes de pisar lo que hay, guarda una copia automática. */
+function reemplazarEstado(nuevo) {
+  if (hayProgreso() && !respaldarPrevio() && !confirm('No se pudo guardar una copia automática de tu progreso actual (el navegador no tiene espacio o lo bloquea). ¿Reemplazarlo de todos modos? Exporta antes si no estás seguro.')) return false;
+  Object.assign(estado, normalizar(nuevo));
+  guardar(); iniciar();
+  return true;
+}
+
+/* ---------- Utilidades ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const inicioFecha = () => new Date(estado.inicio + 'T00:00:00');
+const fechaSemana = (n) => new Date(inicioFecha().getTime() + (n - 1) * 7 * DIA);
+const corta = (d) => d.toLocaleDateString('es-GT', { day: 'numeric', month: 'short' });
+const rango = (n) => { const a = fechaSemana(n); const b = new Date(a.getTime() + 6 * DIA); return `${corta(a)} – ${corta(b)}`; };
+const larga = (d) => d.toLocaleDateString('es-GT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const hora = (d) => d.toLocaleTimeString('es-GT', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const subtitulo = (n) => `${rango(n)} · ≈ ${SEMANAS[n - 1].h} h`;
+const resumen = (html) => { const t = html.replace(/<[^>]*>/g, ''); return t.length > 110 ? t.slice(0, 109).trimEnd() + '…' : t; };
+const claveDia = (ts) => { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const numDia = (cd) => { const [y, m, d] = cd.split('-').map(Number); return Date.UTC(y, m - 1, d) / DIA; };
+const lunesNum = (ts) => numDia(claveDia(ts)) - ((new Date(ts).getDay() + 6) % 7);
+function hace(ts) {
+  const d = numDia(claveDia(Date.now())) - numDia(claveDia(ts));
+  return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : `hace ${d} días`;
+}
+function semanaActual() {
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  return Math.floor((hoy - inicioFecha()) / (7 * DIA)) + 1;
+}
+const clave = (s, t) => `w${s}-t${t}`;
+const enAlcance = (t) => !estado.minimo || t.c === 1;
+const hecha = (s, t) => !!estado.hechas[clave(s, t)];
+const fechaHecha = (s, t) => { const ts = estado.hechas[clave(s, t)]; return esNum(ts) && ts > 1 ? ts : null; };
+function fechaHechaHtml(s, t) {
+  const ts = fechaHecha(s, t), d = ts ? new Date(ts) : null;
+  return `<small class="hecha-el"${d ? ` title="Completada el ${larga(d)}, ${hora(d)}"` : ''}>${d ? '✓ ' + corta(d) : ''}</small>`;
+}
+function pintarFecha(tarea) {
+  const c = $('input', tarea), el = $('.hecha-el', tarea), ts = fechaHecha(c.dataset.s, c.dataset.t);
+  el.textContent = ts ? '✓ ' + corta(new Date(ts)) : '';
+  if (ts) el.title = `Completada el ${larga(new Date(ts))}, ${hora(new Date(ts))}`; else el.removeAttribute('title');
+}
+
+/* ---------- Cálculo de avance ---------- */
+function avanceSemana(n) {
+  const w = SEMANAS[n - 1]; let ok = 0, tot = 0;
+  w.tareas.forEach((t, i) => { if (enAlcance(t)) { tot++; if (hecha(n, i)) ok++; } });
+  return { ok, tot };
+}
+function avanceRango(a, b) {
+  let ok = 0, tot = 0;
+  for (let n = a; n <= b; n++) { const v = avanceSemana(n); ok += v.ok; tot += v.tot; }
+  return { ok, tot };
+}
+const pct = (v) => (v.tot ? Math.round((v.ok / v.tot) * 100) : 0);
+const semanaCompleta = (n) => { const v = avanceSemana(n); return v.tot > 0 && v.ok === v.tot; };
+
+/* ---------- Dibujo ---------- */
+function dibujarFiltros() {
+  const chips = [['todas', 'Todas']].concat(Object.entries(PISTAS).map(([k, v]) => [k, `${v.i} ${v.n}`]));
+  $('#filtros-in').innerHTML = chips.map(([k, t]) => `<button class="chip" data-filtro="${k}" aria-pressed="${estado.filtro === k}">${t}</button>`).join('')
+    + `<span class="sep"></span><label class="switch"><input type="checkbox" id="minimo" ${estado.minimo ? 'checked' : ''}> Mínimo viable (★)</label>`;
+}
+
+function dibujarFases() {
+  $('#phases').innerHTML = FASES.map((f) => `<div class="phase" data-fase="${f.n}">
+    <span class="meta">Fase ${f.n} · semanas ${f.s[0]}–${f.s[1]}</span><h3>${f.t}</h3><p>${f.d}</p>
+    <div class="bar"><i></i></div><small></small></div>`).join('');
+}
+
+function tareaHtml(n, t, i) {
+  const p = PISTAS[t.p];
+  return `<label class="task" data-pista="${t.p}" data-core="${t.c}">
+    <input type="checkbox" data-s="${n}" data-t="${i}" ${hecha(n, i) ? 'checked' : ''}>
+    <span class="pista t-${t.p}">${p.i} ${p.n}</span>
+    <span class="txt">${t.t}${t.c ? '<b class="core" title="Esencial en el mínimo viable">★</b>' : ''}${fechaHechaHtml(n, i)}</span></label>`;
+}
+
+function dibujarSemanas() {
+  let faseAnterior = 0, html = '';
+  SEMANAS.forEach((w, idx) => {
+    const n = idx + 1;
+    if (w.f !== faseAnterior) {
+      const f = FASES[w.f - 1];
+      html += `<div class="fase-titulo"><span class="eyebrow">Fase ${f.n}</span><h3>${f.t}</h3></div>`;
+      faseAnterior = w.f;
+    }
+    html += `<details class="week" id="semana-${n}" data-n="${n}">
+      <summary><span class="num">${n}</span>
+        <span><span class="s-titulo">${w.t}</span><span class="s-fecha">${subtitulo(n)}</span></span>
+        <span class="s-cuenta"><span class="cuenta"></span><div class="bar"><i></i></div></span></summary>
+      <div class="w-body">
+        <div class="tasks">${w.tareas.map((t, i) => tareaHtml(n, t, i)).join('')}</div>
+        <div class="cajas">
+          <div class="caja"><h4>Entregable de la semana</h4><p>${w.e}</p></div>
+          <div class="caja"><h4>Línea para tu CV (cuando esté hecho)</h4><p>${w.cv}</p></div>
+          <div class="caja"><h4>Dónde estudiar</h4><ul>${w.r.map((r) => `<li>${r}</li>`).join('')}</ul></div>
+        </div>
+        <div><label class="nota-l" for="nota-${n}">Bitácora de la semana</label>
+          <textarea id="nota-${n}" data-nota="${n}" placeholder="¿Qué falló? ¿Cómo lo diagnosticaste? ¿Qué comando o idea te salvó?">${(estado.notas[n] || '').replace(/&/g, '&amp;').replace(/</g, '&lt;')}</textarea></div>
+      </div></details>`;
+  });
+  $('#lista-semanas').innerHTML = html;
+}
+
+function dibujarApoyo() {
+  $('#proy').innerHTML = PROYECTOS.map(([s, t, d, ev]) => `<div class="card"><span class="tag">${s}</span><h3>${t}</h3><p>${d}</p><p><b>Evidencia:</b> ${ev}</p></div>`).join('');
+  $('#fis-lista').innerHTML = FISICO.map(([p, t, l]) => `<div class="card"><span class="tag">${p}</span><h3>${t}</h3><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+
+/* ---------- Actualización en sitio (sin perder lo abierto) ---------- */
+function aplicarFiltros() {
+  $$('.task').forEach((el) => {
+    const porPista = estado.filtro === 'todas' || el.dataset.pista === estado.filtro;
+    const porModo = !estado.minimo || el.dataset.core === '1';
+    el.hidden = !(porPista && porModo);
+  });
+  $$('.week').forEach((el) => { el.classList.toggle('sin-tareas', !$$('.task:not([hidden])', el).length); });
+  $$('[data-filtro]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === estado.filtro)));
+}
+
+function actualizarAvance() {
+  const act = semanaActual();
+  $$('.week').forEach((el) => {
+    const n = Number(el.dataset.n), v = avanceSemana(n);
+    $('.cuenta', el).textContent = `${v.ok}/${v.tot}`;
+    $('.bar i', el).style.width = pct(v) + '%';
+    el.classList.toggle('completa', v.tot > 0 && v.ok === v.tot);
+    el.classList.toggle('actual', n === act);
+  });
+  FASES.forEach((f) => {
+    const v = avanceRango(f.s[0], f.s[1]), el = $(`.phase[data-fase="${f.n}"]`);
+    $('.bar i', el).style.width = pct(v) + '%';
+    $('small', el).textContent = `${v.ok} de ${v.tot} tareas · ${pct(v)} %`;
+  });
+  const total = avanceRango(1, SEMANAS.length);
+  let semanasOk = 0;
+  SEMANAS.forEach((_, i) => { const v = avanceSemana(i + 1); if (v.tot && v.ok === v.tot) semanasOk++; });
+  $('#total-bar').style.width = pct(total) + '%';
+  $('#total-pct').textContent = pct(total) + ' %';
+  $('#total-txt').textContent = `${total.ok} de ${total.tot} tareas${estado.minimo ? ' (mínimo viable)' : ''}`;
+  const horas = SEMANAS.reduce((a, w, i) => { const v = avanceSemana(i + 1); return a + (v.tot ? w.h * (v.ok / v.tot) : 0); }, 0);
+  const sa = semanaActual();
+  const estadoSem = sa < 1 ? `Empieza en ${Math.ceil((inicioFecha() - new Date()) / DIA)} días` : sa > SEMANAS.length ? 'Plan terminado' : `Semana ${sa} de ${SEMANAS.length}`;
+  $('#kpis').innerHTML = [
+    [estadoSem, 'Dónde estás hoy', 'txt'], [semanasOk + ' de ' + SEMANAS.length, 'Semanas completas', ''], [total.ok + ' de ' + total.tot, 'Tareas hechas', ''], [Math.round(horas) + ' h', 'Horas estimadas hechas', ''],
+  ].map(([b, s, c]) => `<div class="kpi"><b class="${c}">${b}</b><span>${s}</span></div>`).join('');
+  // líneas de CV de las semanas ya completas
+  const lineas = SEMANAS.map((w, i) => ({ w, v: avanceSemana(i + 1) })).filter((x) => x.v.tot && x.v.ok === x.v.tot).map((x) => x.w.cv);
+  $('#cv-lista').innerHTML = lineas.length ? lineas.map((l) => `<li>${l}</li>`).join('') : '<li class="muted">Todavía no hay semanas completas. Cuando termines todas las tareas de una semana, su línea aparece aquí.</li>';
+  $('#cv-copiar').disabled = !lineas.length;
+  dibujarHistorial(); actualizarRecordatorio();
+}
+
+/* ---------- Historial ---------- */
+function registrar(ev) {
+  estado.historial.push({ ts: Date.now(), ...ev });
+  if (estado.historial.length > MAX_EVENTOS) estado.historial.splice(0, estado.historial.length - MAX_EVENTOS);
+}
+/** La bitácora se anota a lo sumo una vez cada 30 min por semana; mientras tanto sólo se actualiza su tamaño. */
+function registrarNota(n) {
+  const largo = (estado.notas[n] || '').length, h = estado.historial;
+  let previo = null;
+  for (let j = h.length - 1; j >= 0 && !previo; j--) if (h[j].k === 'n' && h[j].s === n) previo = h[j];
+  if (previo && Date.now() - previo.ts < 30 * 60000) previo.n = largo;
+  else if (largo || previo) registrar({ k: 'n', s: n, n: largo });
+}
+
+function rachas() {
+  const act = estado.historial.filter((e) => e.k === 'n' || (e.k === 't' && e.on));
+  const dias = new Set(act.map((e) => claveDia(e.ts)));
+  const semanas = [...new Set(act.map((e) => lunesNum(e.ts)))].sort((a, b) => a - b);
+  let mejor = 0, corrida = 0;
+  semanas.forEach((w, i) => { corrida = i && w - semanas[i - 1] === 7 ? corrida + 1 : 1; mejor = Math.max(mejor, corrida); });
+  let w = lunesNum(Date.now()), actual = 0;
+  if (!semanas.includes(w)) w -= 7;                 // en la semana en curso todavía puede haber avance
+  while (semanas.includes(w)) { actual++; w -= 7; }
+  return { dias: dias.size, actual, mejor, ultimo: act.reduce((m, e) => Math.max(m, e.ts), 0) || null };
+}
+
+let verEventos = 60;
+function lineaEvento(e) {
+  const t = `<time datetime="${new Date(e.ts).toISOString()}">${hora(new Date(e.ts))}</time>`;
+  if (e.k === 't') return `<li class="ev ${e.on ? 'ok' : 'des'}">${t}<span><b>${e.on ? '✓ Completaste' : '↩ Desmarcaste'}</b> · Semana ${e.s}: ${esc(e.x || 'tarea ' + (e.i + 1))}</span></li>`;
+  if (e.k === 's') return `<li class="ev sem">${t}<span><b>${e.on ? `🏁 Semana ${e.s} completa` : `Semana ${e.s} vuelve a estar incompleta`}</b>${e.m ? ' · modo mínimo viable' : ''}</span></li>`;
+  return `<li class="ev nota">${t}<span><b>📝 Bitácora</b> · Semana ${e.s}: ${e.n ? `${e.n} caracteres escritos` : 'vacía'}</span></li>`;
+}
+function dibujarHistorial() {
+  const h = estado.historial, r = rachas();
+  $('#hist-kpis').innerHTML = [
+    [r.dias, 'Días con avance', ''], [r.actual, `Semanas seguidas · mejor ${r.mejor}`, ''], [r.ultimo ? hace(r.ultimo) : '—', 'Última actividad', 'txt'], [h.length, 'Registros guardados', ''],
+  ].map(([b, s, c]) => `<div class="kpi"><b class="${c}">${b}</b><span>${s}</span></div>`).join('');
+  $('#hist-donde').textContent = `Se guarda sólo en este navegador (${location.protocol === 'file:' ? 'archivo local' : location.host}). Si abres el plan desde otro navegador, otro equipo u otra dirección lo verás vacío: usa Importar progreso con tu copia (.json). Safari puede borrar los datos de sitios que no abres en 7 días.`;
+  if (!h.length) { $('#hist-lista').innerHTML = '<p class="hist-vacio">Todavía no hay registros. Cuando marques tu primera tarea aparecerá aquí con su fecha y hora, y se guardará sola.</p>'; return; }
+  const porDia = new Map();
+  h.forEach((e) => { if (e.k === 't' && e.on) { const c = claveDia(e.ts); porDia.set(c, (porDia.get(c) || 0) + 1); } });
+  let html = '', dia = '';
+  h.slice().reverse().slice(0, verEventos).forEach((e) => {
+    const c = claveDia(e.ts);
+    if (c !== dia) {
+      if (dia) html += '</ul></div>';
+      const n = porDia.get(c) || 0;
+      html += `<div class="dia"><h3 class="dia-t">${esc(larga(new Date(e.ts)))}${n ? `<small>· ${n} ${n === 1 ? 'tarea completada' : 'tareas completadas'}</small>` : ''}</h3><ul class="eventos">`;
+      dia = c;
+    }
+    html += lineaEvento(e);
+  });
+  html += '</ul></div>';
+  if (h.length > verEventos) html += `<button class="btn mas" data-accion="mas">Ver más (${h.length - verEventos} registros anteriores)</button>`;
+  $('#hist-lista').innerHTML = html;
+}
+
+function actualizarRecordatorio() {
+  const n = estado.historial.length, ult = estado.ultimoExport, el = $('#recordatorio');
+  const dias = ult ? numDia(claveDia(Date.now())) - numDia(claveDia(ult)) : null;
+  $('#hist-copia').textContent = ult ? `Última copia de seguridad: ${larga(new Date(ult))} (${hace(ult)}).` : 'Todavía no has exportado ninguna copia de seguridad.';
+  const toca = n >= 3 && (ult === null || dias >= 7);
+  el.style.display = toca ? 'block' : 'none';
+  el.innerHTML = toca ? `Llevas <b>${n}</b> registros en tu historial y ${ult ? `tu última copia de seguridad fue ${hace(ult)}` : 'todavía no has exportado ninguna copia'}. Pulsa <b>Exportar progreso</b> y guarda el archivo en tu Drive: así no dependes de este navegador.` : '';
+  const r = leerRespaldo(), b = $('#restaurar');
+  b.hidden = !r;
+  if (r) b.textContent = `Recuperar la copia automática (${corta(new Date(r.guardado))})`;
+}
+
+function descargar(nombre, tipo, texto) {
+  const url = URL.createObjectURL(new Blob([texto], { type: tipo }));
+  const a = document.createElement('a'); a.href = url; a.download = nombre; a.hidden = true;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function exportarJson() {
+  estado.ultimoExport = Date.now(); guardar();
+  descargar(`progreso-plan-2027-${claveDia(Date.now())}.json`, 'application/json', JSON.stringify({ app: 'plan-crecimiento-2027', version: 2, exportado: new Date().toISOString(), ...estado }, null, 1));
+  actualizarRecordatorio();
+}
+function exportarCsv() {
+  const celda = (v) => { let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
+  const filas = [['fecha', 'hora', 'accion', 'semana', 'tarea', 'detalle']];
+  estado.historial.forEach((e) => {
+    const d = new Date(e.ts), f = claveDia(e.ts), h = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    if (e.k === 't') filas.push([f, h, e.on ? 'tarea completada' : 'tarea desmarcada', e.s, e.i + 1, e.x]);
+    else if (e.k === 's') filas.push([f, h, e.on ? 'semana completa' : 'semana incompleta', e.s, '', e.m ? 'modo mínimo viable' : '']);
+    else filas.push([f, h, 'bitácora', e.s, '', `${e.n} caracteres`]);
+  });
+  descargar(`historial-plan-2027-${claveDia(Date.now())}.csv`, 'text/csv;charset=utf-8', '\uFEFF' + filas.map((f) => f.map(celda).join(',')).join('\r\n'));
+}
+
+/** Repinta casillas, fechas y bitácoras con el estado actual sin redibujar toda la página (otra pestaña guardó algo). */
+function sincronizarPantalla() {
+  $('#inicio').value = estado.inicio;
+  $$('input[data-s]').forEach((c) => { c.checked = hecha(c.dataset.s, c.dataset.t); pintarFecha(c.closest('.task')); });
+  $$('textarea[data-nota]').forEach((t) => { if (t !== document.activeElement) t.value = estado.notas[t.dataset.nota] || ''; });
+  $$('.week').forEach((w) => { $('.s-fecha', w).textContent = subtitulo(Number(w.dataset.n)); });
+  const m = $('#minimo'); if (m) m.checked = estado.minimo;
+  aplicarFiltros(); actualizarAvance();
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener('change', (e) => {
+  const el = e.target;
+  if (el.matches('input[data-s]')) {
+    const s = Number(el.dataset.s), i = Number(el.dataset.t), antes = semanaCompleta(s);
+    if (el.checked) estado.hechas[clave(s, i)] = Date.now(); else delete estado.hechas[clave(s, i)];
+    registrar({ k: 't', s, i, on: el.checked ? 1 : 0, x: resumen(SEMANAS[s - 1].tareas[i].t) });
+    const despues = semanaCompleta(s);
+    if (antes !== despues) registrar({ k: 's', s, on: despues ? 1 : 0, m: estado.minimo ? 1 : 0 });
+    guardar(); pintarFecha(el.closest('.task')); actualizarAvance();
+    if (!antes && despues) avisarGuardado(`🏁 Semana ${s} completa · guardado`);
+  } else if (el.id === 'minimo') {
+    estado.minimo = el.checked; guardar(); aplicarFiltros(); actualizarAvance();
+  } else if (el.id === 'inicio') {
+    if (el.value) { estado.inicio = el.value; guardar(); $$('.week').forEach((w) => { $('.s-fecha', w).textContent = subtitulo(Number(w.dataset.n)); }); actualizarAvance(); }
+  } else if (el.id === 'archivo') {
+    const f = el.files && el.files[0]; if (!f) return;
+    f.text().then((txt) => {
+      let s = null; try { s = JSON.parse(txt); } catch { /* no es JSON */ }
+      if (!s || typeof s !== 'object' || typeof s.hechas !== 'object') { alert('El archivo no tiene el formato de este plan.'); return; }
+      const nuevo = normalizar(s);
+      if (hayProgreso() && !confirm(`Importar reemplaza el progreso de este navegador por el del archivo (${nuevo.historial.length} registros en su historial). Antes se guarda una copia automática por si te equivocas. ¿Continuar?`)) return;
+      if (reemplazarEstado(nuevo)) avisarGuardado('Progreso importado');
+    }).catch(() => alert('No se pudo leer el archivo.'));
+    el.value = '';
+  }
+});
+
+let temporizador;
+const notasPendientes = new Set();
+function guardarNotas() {
+  clearTimeout(temporizador);
+  notasPendientes.forEach(registrarNota); notasPendientes.clear();
+  guardar(); dibujarHistorial(); actualizarRecordatorio();
+}
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (el.matches('textarea[data-nota]')) {
+    estado.notas[el.dataset.nota] = el.value;
+    notasPendientes.add(Number(el.dataset.nota));
+    clearTimeout(temporizador); temporizador = setTimeout(guardarNotas, 400);
+  }
+});
+// Al cambiar de pestaña, minimizar o cerrar: lo que aún espera el guardado diferido se guarda ya.
+const alSalir = () => { if (notasPendientes.size) guardarNotas(); };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') alSalir(); });
+window.addEventListener('pagehide', alSalir);
+
+// Si otra pestaña de este mismo navegador guarda cambios, esta los adopta (conservando lo que aquí aún no se ha guardado).
+window.addEventListener('storage', (e) => {
+  if (e.storageArea !== localStorage || e.key !== KEY || !e.newValue) return;
+  const pendientes = [...notasPendientes].map((n) => [n, estado.notas[n]]);
+  try { Object.assign(estado, normalizar(JSON.parse(e.newValue))); } catch { return; }
+  pendientes.forEach(([n, t]) => { estado.notas[n] = t; });
+  sincronizarPantalla(); avisarGuardado('Actualizado desde otra pestaña');
+});
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.filtro) { estado.filtro = b.dataset.filtro; guardar(); aplicarFiltros(); }
+  else if (b.id === 'ir-actual') irASemana();
+  else if (b.id === 'ver-historial') $('#historial').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else if (b.id === 'imprimir') window.print();
+  else if (b.id === 'exportar' || b.dataset.accion === 'exportar') exportarJson();
+  else if (b.dataset.accion === 'csv') exportarCsv();
+  else if (b.dataset.accion === 'mas') { verEventos += 60; dibujarHistorial(); }
+  else if (b.id === 'importar') $('#archivo').click();
+  else if (b.id === 'cv-copiar') {
+    const texto = $$('#cv-lista li').map((li) => '• ' + li.textContent).join('\n');
+    const listo = () => { $('#cv-estado').textContent = 'Copiado.'; setTimeout(() => { $('#cv-estado').textContent = ''; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(listo, () => { $('#cv-estado').textContent = 'No se pudo copiar: selecciona el texto a mano.'; });
+    else $('#cv-estado').textContent = 'Tu navegador no permite copiar desde aquí: selecciona el texto a mano.';
+  }
+  else if (b.id === 'restaurar') {
+    const r = leerRespaldo(); if (!r) return;
+    if (confirm(`Se reemplazará lo que ves ahora por el estado que tenías el ${larga(new Date(r.guardado))}. Lo de ahora quedará guardado como copia automática, por si quieres volver. ¿Continuar?`)) reemplazarEstado(r.estado);
+  }
+  else if (b.id === 'reiniciar') {
+    if (confirm('¿Reiniciar el plan? Se borrará el progreso, la bitácora y el historial de este navegador. Antes se guarda una copia automática (botón «Recuperar la copia automática» en la sección Historial), pero exporta tu progreso si no estás seguro.')) reemplazarEstado(null);
+  }
+});
+
+function irASemana() {
+  const n = Math.min(Math.max(semanaActual(), 1), SEMANAS.length), el = $(`#semana-${n}`);
+  if (!el) return; el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+window.addEventListener('beforeprint', () => $$('.week').forEach((w) => { w.dataset.estaba = w.open ? '1' : '0'; w.open = true; }));
+window.addEventListener('afterprint', () => $$('.week').forEach((w) => { w.open = w.dataset.estaba === '1'; }));
+
+function iniciar() {
+  $('#inicio').value = estado.inicio;
+  dibujarFiltros(); dibujarFases(); dibujarSemanas(); dibujarApoyo();
+  aplicarFiltros(); actualizarAvance(); mostrarAviso();
+  const sa = semanaActual();
+  if (sa >= 1 && sa <= SEMANAS.length) $(`#semana-${sa}`).open = true; else $('#semana-1').open = true;
+}
+iniciar();
+</script>
+</body>
+</html>

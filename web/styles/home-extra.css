@@ -1,0 +1,15 @@
+/* Portada: cifras y franja de demos en vivo */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: var(--s4); margin-top: var(--s7); }
+.stats > div { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s5); display: grid; gap: var(--s2); }
+.stats b { font: 800 clamp(2rem, 4vw, 2.8rem) var(--font-mono); color: var(--cyan); line-height: 1; }
+.stats span { color: var(--muted); font-size: .88rem; line-height: 1.4; }
+.stats-note { margin: var(--s3) 0 0; font: 500 .75rem var(--font-mono); color: var(--muted); }
+
+.demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 188px), 1fr)); gap: var(--s4); }
+.demo-card { display: grid; align-content: start; gap: var(--s3); background: linear-gradient(180deg, var(--surface), rgba(14, 21, 34, .6)); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s5); transition: border-color .3s, transform .3s var(--ease); }
+.demo-card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+.demo-ico { width: 46px; height: 46px; display: grid; place-items: center; border-radius: var(--r-md); background: rgba(240, 163, 94, .12); color: var(--cyan); font-size: 1.2rem; }
+.demo-card h3 { margin: 0; font-size: 1.05rem; }
+.demo-card p { margin: 0; font-size: .88rem; }
+.demo-card .btn { justify-self: start; margin-top: var(--s2); }
+@media (prefers-reduced-motion: reduce) { .demo-card { transition: none; } .demo-card:hover { transform: none; } }

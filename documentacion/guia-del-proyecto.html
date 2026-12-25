@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Guía del proyecto · Portafolio de Josué Daniel Villeda</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --ink:#1b1f24; --muted:#5b6470; --line:#d9dde3; --accent:#c4691a; --soft:#f6f4f1; --code:#f0eee9; }
+  * { box-sizing: border-box; }
+  body { font: 10.5pt/1.55 -apple-system, "Helvetica Neue", Inter, Arial, sans-serif; color: var(--ink); margin: 0; }
+  h1 { font-size: 26pt; line-height: 1.15; margin: 0 0 6pt; letter-spacing: -.5pt; }
+  h2 { font-size: 15pt; margin: 22pt 0 6pt; padding-bottom: 4pt; border-bottom: 2px solid var(--accent); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 14pt 0 4pt; color: var(--accent); break-after: avoid; }
+  p { margin: 0 0 7pt; } ul, ol { margin: 0 0 8pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
+  code, .f { font: 9pt/1.4 "SF Mono", Menlo, Consolas, monospace; background: var(--code); padding: 1pt 4pt; border-radius: 3pt; }
+  pre { font: 8.6pt/1.45 "SF Mono", Menlo, Consolas, monospace; background: var(--code); padding: 8pt 10pt; border-radius: 5pt; overflow: hidden; white-space: pre-wrap; margin: 0 0 9pt; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.4pt; }
+  th { text-align: left; background: var(--soft); border-bottom: 1.5px solid var(--line); padding: 4pt 6pt; }
+  td { border-bottom: 1px solid var(--line); padding: 4pt 6pt; vertical-align: top; }
+  tr { break-inside: avoid; }
+  .cover { padding: 40pt 0 24pt; border-bottom: 3px solid var(--accent); margin-bottom: 18pt; }
+  .cover .tag { font: 600 9pt "SF Mono", Menlo, monospace; color: var(--accent); text-transform: uppercase; letter-spacing: 2pt; }
+  .cover p { color: var(--muted); font-size: 12pt; max-width: 420pt; }
+  .box { background: var(--soft); border-left: 3px solid var(--accent); padding: 8pt 11pt; margin: 0 0 10pt; break-inside: avoid; }
+  .box b { color: var(--accent); }
+  .flow { display: flex; align-items: stretch; gap: 6pt; margin: 8pt 0 12pt; flex-wrap: wrap; }
+  .flow > div { flex: 1 1 100pt; border: 1.5px solid var(--line); border-radius: 6pt; padding: 7pt 8pt; background: #fff; font-size: 9pt; }
+  .flow > div b { display: block; color: var(--accent); font-size: 9.5pt; margin-bottom: 2pt; }
+  .flow > i { align-self: center; font-style: normal; color: var(--accent); font-weight: 700; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .small { font-size: 9pt; color: var(--muted); }
+  .pb { break-before: page; }
+  footer { margin-top: 26pt; font-size: 8.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6pt; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="tag">Guía del proyecto</div>
+  <h1>Portafolio de<br>Josué Daniel Villeda</h1>
+  <p>Qué hace cada parte, qué archivos la forman y dónde encontrar cada cosa. Escrito para que puedas seguir agregando proyectos, módulos y demos sin perderte.</p>
+  <p class="small">Carpeta del proyecto: <span class="f">/Users/josuevilleda/portafolio-site</span> · Sitio público: <span class="f">villeda14.github.io/portafolio</span> · Repositorio: <span class="f">github.com/villeda14/portafolio</span></p>
+</div>
+
+<h2>1. El proyecto en una página</h2>
+<p>El portafolio son <b>tres piezas</b> que trabajan juntas, todas escritas en <b>TypeScript</b> (JavaScript con tipos):</p>
+<div class="flow">
+  <div><b>1 · El sitio web</b>Lo que ve la gente: portada, páginas de proyecto, área técnica, visor de topologías y demos. Vive en <span class="f">web/</span>.</div>
+  <i>⇄</i>
+  <div><b>2 · La API</b>Un servidor pequeño que lee y guarda en MySQL, recibe archivos y protege los cambios con tu clave. Vive en <span class="f">server/</span>.</div>
+  <i>＋</i>
+  <div><b>3 · El lector de Packet Tracer</b>Abre un archivo <span class="f">.pkt</span> y saca la topología sola: dispositivos, enlaces, IPs, VLANs. Vive en <span class="f">server/src/pkt/</span>.</div>
+</div>
+<div class="box"><b>Dos modos de uso.</b> <u>Modo administrador:</u> en tu Mac, con la API encendida (<span class="f">npm run dev</span> → <span class="f">localhost:3000</span>): ves botones para agregar, editar y borrar. <u>Modo público:</u> en GitHub Pages no hay API; la página lee archivos JSON ya exportados y no muestra botones de administrar.</div>
+
+<h2>2. Cómo viajan los datos</h2>
+<div class="flow">
+  <div><b>Tú</b>Agregas un proyecto en <span class="f">localhost:3000</span>.</div><i>→</i>
+  <div><b>API</b><span class="f">server/</span> valida la clave y guarda.</div><i>→</i>
+  <div><b>MySQL</b>Base <span class="f">portafolio</span>. Archivos en <span class="f">docs/uploads/</span>.</div><i>→</i>
+  <div><b>Exportar</b><span class="f">npm run export</span> crea los JSON de <span class="f">docs/</span>.</div><i>→</i>
+  <div><b>GitHub Pages</b><span class="f">npm run publish:site</span> lo sube; en 1–2 min está en línea.</div>
+</div>
+<p>Si el archivo que subes es un <span class="f">.pkt</span>, la API además lo descifra en el momento y guarda su topología (un JSON) junto al archivo; por eso la tarjeta ya muestra <i>Explorar topología</i> sin hacer nada más.</p>
+
+<h2>3. Mapa de carpetas</h2>
+<table>
+<tr><th style="width:27%">Carpeta o archivo</th><th>Para qué sirve</th></tr>
+<tr><td><span class="f">shared/</span></td><td>Los <b>tipos</b> que comparten la API y la página: qué es un <i>Proyecto</i>, un <i>Módulo</i>, una <i>Topología</i>. Si cambias un dato de la base, empieza aquí.</td></tr>
+<tr><td><span class="f">server/</span></td><td>La API, la base de datos y el lector de Packet Tracer (detalle en la sección 4).</td></tr>
+<tr><td><span class="f">web/</span></td><td>El código fuente del sitio: páginas HTML, TypeScript y CSS (sección 5).</td></tr>
+<tr><td><span class="f">scripts/</span></td><td>Herramientas de línea de comandos: compilar el sitio, exportar datos, publicar, inspeccionar un .pkt, recortar videos.</td></tr>
+<tr><td><span class="f">docs/</span></td><td><b>Lo que se publica.</b> Es el sitio ya compilado más los archivos subidos (<span class="f">docs/uploads/</span>) y los JSON de datos. No se edita a mano: lo genera <span class="f">npm run build</span>.</td></tr>
+<tr><td><span class="f">documentacion/</span></td><td>Esta guía (HTML y PDF).</td></tr>
+<tr><td><span class="f">material/</span></td><td>Tus originales (Proyecto Redes, HTML anterior). Quedan en tu Mac y no se suben a GitHub.</td></tr>
+<tr><td><span class="f">.env</span></td><td>Tu clave de administrador (<span class="f">ADMIN_KEY</span>). Archivo oculto; no se sube a GitHub. Para verlo en Finder: <span class="f">⌘ ⇧ .</span></td></tr>
+<tr><td><span class="f">package.json</span></td><td>Lista de comandos (<span class="f">npm run …</span>) y dependencias.</td></tr>
+<tr><td><span class="f">tsconfig.json</span></td><td>Reglas de TypeScript (modo estricto).</td></tr>
+<tr><td><span class="f">README.md</span></td><td>Resumen corto del mapa, para quien abra el repositorio en GitHub.</td></tr>
+</table>
+
+<h2>4. El servidor (<span class="f">server/</span>)</h2>
+<table>
+<tr><th style="width:36%">Archivo</th><th>Qué hace</th></tr>
+<tr><td><span class="f">src/index.ts</span></td><td>Arranca Express: monta las rutas <span class="f">/api/…</span> y sirve la carpeta <span class="f">docs/</span> como sitio web (por eso la página y la API comparten <span class="f">localhost:3000</span>).</td></tr>
+<tr><td><span class="f">src/config.ts</span></td><td>Puerto, carpetas, límite de 50 MB por archivo, datos de MySQL y la clave (lee <span class="f">.env</span>).</td></tr>
+<tr><td><span class="f">src/db.ts</span></td><td>Conexión a MySQL y tres ayudas para consultar.</td></tr>
+<tr><td><span class="f">src/routes/proyectos.ts</span></td><td>Listar, crear, editar y borrar proyectos. Al crear con un <span class="f">.pkt</span>, llama al servicio de topología.</td></tr>
+<tr><td><span class="f">src/routes/modulos.ts</span></td><td>Crear, renombrar, ordenar y borrar módulos (las secciones del scroll).</td></tr>
+<tr><td><span class="f">src/routes/tecnica.ts</span></td><td>Capacidades del <b>área técnica</b> de cada proyecto.</td></tr>
+<tr><td><span class="f">src/middleware/auth.ts</span></td><td>Pide la cabecera <span class="f">x-admin-key</span> en toda ruta que escribe.</td></tr>
+<tr><td><span class="f">src/middleware/upload.ts</span></td><td>Qué archivos se aceptan (imagen o video de vista previa; .pkt, .pka, .pkz, .zip, .pdf como descarga) y cómo se nombran.</td></tr>
+<tr><td><span class="f">src/services/topologia.ts</span></td><td>Pega la subida con el lector: toma el .pkt guardado, saca la topología y escribe su JSON. Si falla, el proyecto se guarda igual y avisa.</td></tr>
+<tr><td><span class="f">src/lib/slug.ts</span></td><td>"Redes y Telecom" → <span class="f">redes-y-telecom</span> (identificador de un módulo).</td></tr>
+<tr><td><span class="f">db/schema.sql</span></td><td>Las tablas de MySQL (sección 7). Se aplica con <span class="f">npm run db:setup</span>.</td></tr>
+<tr><td><span class="f">tests/</span></td><td>Pruebas del lector con tu <span class="f">.pkt</span> real (<span class="f">fixtures/</span>).</td></tr>
+</table>
+
+<h3>El lector de Packet Tracer (<span class="f">src/pkt/</span>)</h3>
+<p>Un archivo de Packet Tracer 7 o superior es XML comprimido y protegido. El lector deshace las capas en orden inverso:</p>
+<ol>
+  <li><b>Ofuscación exterior</b> (<span class="f">decoder.ts</span>): invierte los bytes y aplica un XOR según la longitud.</li>
+  <li><b>Cifrado Twofish-EAX</b> (<span class="f">twofish-eax.ts</span>): descifra con la clave fija de Packet Tracer y <u>verifica la firma</u>; si no coincide, el archivo es de otra versión o está dañado y se avisa.</li>
+  <li><b>Ofuscación interior</b> (<span class="f">decoder.ts</span>): otro XOR sencillo.</li>
+  <li><b>Descompresión</b> (<span class="f">decoder.ts</span>): cuatro bytes con el tamaño y luego zlib → sale el XML.</li>
+  <li><b>Extracción</b> (<span class="f">extract.ts</span>): del XML saca dispositivos y posiciones, enlaces (cobre directo, cruzado, serial), interfaces con IP, VLANs, rutas estáticas, pools DHCP, registros DNS y la configuración.</li>
+  <li><b>Limpieza</b> (<span class="f">sanitize.ts</span>): oculta contraseñas, hashes y claves de la configuración antes de publicarla (<span class="f">&lt;oculto&gt;</span>).</li>
+</ol>
+<p class="small">Para probarlo desde la terminal: <span class="f">npm run pkt -- ruta/archivo.pkt</span> imprime un resumen; con <span class="f">--json</span> imprime todo.</p>
+
+<h2>5. El sitio web (<span class="f">web/</span>)</h2>
+<h3>Páginas</h3>
+<table>
+<tr><th style="width:32%">Archivo</th><th>Qué es</th></tr>
+<tr><td><span class="f">index.html</span></td><td>La <b>portada</b>: inicio, sobre mí, arsenal, módulos (se dibujan solos desde la base) y contacto. <u>Aquí cambias el correo, el WhatsApp y los textos fijos.</u></td></tr>
+<tr><td><span class="f">proyecto.html</span></td><td>La página de <b>un proyecto</b> (<span class="f">?id=N</span>): resumen, área técnica y "lo que me llevo".</td></tr>
+<tr><td><span class="f">tecnica.html</span></td><td>La página <b>Área técnica</b> del menú: todas las capacidades con buscador y filtro por tecnología.</td></tr>
+<tr><td><span class="f">partials/</span></td><td>Piezas repetidas que el build pega en cada página: el menú hamburguesa y el fondo (<span class="f">shell.html</span>), los visores de topología y demo (<span class="f">viewers.html</span>) y el formulario de agregar/editar (<span class="f">dialog-form.html</span>).</td></tr>
+</table>
+
+<h3>Código TypeScript (<span class="f">src/</span>)</h3>
+<table>
+<tr><th style="width:36%">Archivo o carpeta</th><th>Qué hace</th></tr>
+<tr><td><span class="f">main.ts</span></td><td>Arranque de la portada.</td></tr>
+<tr><td><span class="f">pages/project.ts</span> · <span class="f">pages/tech.ts</span></td><td>Arranque de la página de proyecto y de la de área técnica.</td></tr>
+<tr><td><span class="f">api.ts</span></td><td>Pide los datos: a la API si está encendida (modo administrador) o a los JSON (modo público). También envía los cambios con tu clave.</td></tr>
+<tr><td><span class="f">state.ts</span></td><td>Los datos en memoria (módulos, proyectos, capacidades) y ayudas para filtrarlos.</td></tr>
+<tr><td><span class="f">ui/chrome.ts</span></td><td>Lo común a todas las páginas: fondo, barra de progreso, menú y carga de datos.</td></tr>
+<tr><td><span class="f">ui/background.ts</span></td><td>El fondo animado de red con paquetes viajando.</td></tr>
+<tr><td><span class="f">ui/drawer.ts</span></td><td>El menú hamburguesa.</td></tr>
+<tr><td><span class="f">ui/modules/</span></td><td>Cómo se dibuja cada tipo de módulo: <span class="f">cards.ts</span> y <span class="f">carousel.ts</span> (tarjetas con carrusel), <span class="f">notes.ts</span> (notas), <span class="f">timeline.ts</span> (títulos y logros), <span class="f">browse.ts</span> (la vista "Ver todos" con buscador) y <span class="f">render.ts</span> (arma todo).</td></tr>
+<tr><td><span class="f">ui/project/</span></td><td><span class="f">detail.ts</span> arma la página de un proyecto; <span class="f">tech-form.ts</span> es el formulario de capacidades técnicas.</td></tr>
+<tr><td><span class="f">ui/admin/</span></td><td><span class="f">item-form.ts</span> (agregar/editar proyectos, notas, logros) y <span class="f">modules-manager.ts</span> (gestionar módulos).</td></tr>
+<tr><td><span class="f">ui/topology/</span></td><td>El <b>visor de topología</b>: <span class="f">render.ts</span> dibuja el SVG, <span class="f">details.ts</span> el panel de cada dispositivo, <span class="f">pathfinding.ts</span> calcula la ruta más corta, <span class="f">simulation.ts</span> anima el paquete, <span class="f">pan-zoom.ts</span> mover y acercar, <span class="f">viewer.ts</span> lo une todo.</td></tr>
+<tr><td><span class="f">ui/tech-card.ts</span></td><td>La tarjeta de una capacidad técnica.</td></tr>
+<tr><td><span class="f">ui/demo-viewer.ts</span> · <span class="f">ui/viewer-actions.ts</span></td><td>Abren la demo o la topología al pulsar sus botones, en cualquier página.</td></tr>
+<tr><td><span class="f">utils/</span></td><td>Pequeñas ayudas: escapar texto (<span class="f">html.ts</span>), atajos del DOM (<span class="f">dom.ts</span>) y máscaras de red (<span class="f">ip.ts</span>).</td></tr>
+</table>
+
+<h3>Estilos (<span class="f">styles/</span>)</h3>
+<p>El CSS está dividido por responsabilidad y <span class="f">main.css</span> los une. <b>Para cambiar la paleta de colores edita solo <span class="f">tokens.css</span></b> (variables como <span class="f">--cyan</span>, que hoy es el ámbar). Otros: <span class="f">layout.css</span> (secciones), <span class="f">buttons.css</span>, <span class="f">modules.css</span> y <span class="f">carousel.css</span> (tarjetas y carrusel), <span class="f">topology.css</span> (visor), <span class="f">pages.css</span> (proyecto y área técnica), <span class="f">demo-orden-cambio.css</span> (demos).</p>
+
+<h2>6. Las demos (<span class="f">web/src/demos/</span>)</h2>
+<p>Cada demo recrea en el navegador, con <b>datos ficticios</b>, el comportamiento de un proyecto real de trabajo. Sin código ni datos de la empresa. Cada una vive en su carpeta con la misma estructura:</p>
+<table>
+<tr><th style="width:24%">Archivo</th><th>Contenido</th></tr>
+<tr><td><span class="f">model.ts</span></td><td>La <b>lógica pura</b>, sin pantalla: cálculos, reglas, estados. Es lo que tiene pruebas automáticas (<span class="f">web/tests/</span>).</td></tr>
+<tr><td><span class="f">data.ts</span></td><td>Los datos inventados.</td></tr>
+<tr><td><span class="f">docs.ts</span></td><td>El texto de la pestaña "Cómo funciona".</td></tr>
+<tr><td><span class="f">ui.ts</span></td><td>La interfaz de la demo.</td></tr>
+</table>
+<div class="two">
+<div class="box"><b>Orden de Cambio</b><br>Calculadora de precios que recalcula siete campos (costo ↔ precio con indirectos), diferencial contra lo autorizado, flujo borrador → pendiente → visto bueno → autorizado (o rechazado), borrador autoguardado y modo consulta.</div>
+<div class="box"><b>Encuestas por correo</b><br>Editor con preguntas condicionales, publicación a una audiencia filtrada, correos con enlace personal <u>firmado con SHA-256</u>, página que valida el enlace (puedes alterarlo y verlo rechazado) y resultados con NPS.</div>
+</div>
+<p><b>Registro de demos:</b> <span class="f">demos/registry.ts</span> asocia una clave (por ejemplo <span class="f">orden-cambio</span>) con su demo. Un proyecto muestra el botón <i>Probar demo</i> cuando su campo <i>Demo interactiva</i> tiene esa clave.</p>
+
+<h2>7. La base de datos</h2>
+<p>MySQL, base <span class="f">portafolio</span>, definida en <span class="f">server/db/schema.sql</span>. Los datos viven en tu Mac (no en el proyecto).</p>
+<table>
+<tr><th style="width:22%">Tabla</th><th>Qué guarda</th></tr>
+<tr><td><span class="f">modulos</span></td><td>Las secciones del scroll: nombre, descripción, formato (<i>tarjetas</i>, <i>notas</i> o <i>línea de tiempo</i>) y orden.</td></tr>
+<tr><td><span class="f">proyectos</span></td><td>Cada elemento de un módulo (proyecto, nota o logro): título, descripción, etiquetas, categoría, fecha, enlace, imagen o video, archivo descargable, topología, clave de demo y <i>aprendizaje</i> ("lo que me llevo").</td></tr>
+<tr><td><span class="f">proyecto_tecnica</span></td><td>Las capacidades del <b>área técnica</b> de cada proyecto (una fila por capacidad).</td></tr>
+</table>
+
+<h2>8. "Quiero hacer X… ¿dónde lo hago?"</h2>
+<table>
+<tr><th style="width:42%">Quiero…</th><th>Hazlo así / aquí</th></tr>
+<tr><td>Agregar un proyecto, nota o logro</td><td><span class="f">npm run dev</span> → <span class="f">localhost:3000</span> → botón <i>+ Agregar</i> del módulo.</td></tr>
+<tr><td>Subir una simulación de Packet Tracer</td><td>Módulo Redes → <i>+ Agregar</i> → adjunta el <span class="f">.pkt</span> en "Archivo descargable". La topología sale sola.</td></tr>
+<tr><td>Escribir "lo que me llevo" o el área técnica de un proyecto</td><td>Abre el proyecto (<i>Ver detalle</i>) → <i>Editar proyecto</i> (lo que me llevo) o <i>+ Agregar</i> en Área técnica.</td></tr>
+<tr><td>Crear un módulo nuevo (por ejemplo "Ciberseguridad")</td><td>Menú ☰ → <i>Gestionar módulos</i>.</td></tr>
+<tr><td>Quitar un proyecto</td><td>Botón del bote de basura en su tarjeta o en su página.</td></tr>
+<tr><td>Cambiar tu correo, WhatsApp o textos de la portada</td><td><span class="f">web/index.html</span> (sección contacto al final).</td></tr>
+<tr><td>Cambiar colores o tipografía</td><td><span class="f">web/styles/tokens.css</span>.</td></tr>
+<tr><td>Agregar una demo nueva</td><td>Crea <span class="f">web/src/demos/&lt;clave&gt;/</span> con <span class="f">model.ts</span>, <span class="f">ui.ts</span>…; regístrala en <span class="f">registry.ts</span>; escribe la clave en el proyecto.</td></tr>
+<tr><td>Aceptar otro tipo de archivo al subir</td><td><span class="f">server/src/middleware/upload.ts</span>.</td></tr>
+<tr><td>Leer más datos de un .pkt (ACLs, etc.)</td><td><span class="f">server/src/pkt/extract.ts</span> + <span class="f">shared/topology.ts</span>; mostrarlo en <span class="f">web/src/ui/topology/details.ts</span>.</td></tr>
+<tr><td>Recortar una grabación de pantalla como miniatura</td><td><span class="f">scripts/tools/trim-video.swift</span> (recorta, acelera, quita audio y comprime).</td></tr>
+<tr><td>Publicar en internet</td><td><span class="f">npm run publish:site</span>. Espera 1–2 min y recarga con <span class="f">⌘ ⇧ R</span>.</td></tr>
+</table>
+
+<h2>9. Comandos (en la carpeta del proyecto)</h2>
+<table>
+<tr><th style="width:36%">Comando</th><th>Qué hace</th></tr>
+<tr><td><span class="f">npm run dev</span></td><td>Enciende API + sitio en <span class="f">localhost:3000</span> (modo administrador). Se reinicia solo al cambiar el servidor.</td></tr>
+<tr><td><span class="f">npm run build</span></td><td>Revisa los tipos y compila el sitio a <span class="f">docs/</span>. Hazlo tras cambiar algo en <span class="f">web/</span>.</td></tr>
+<tr><td><span class="f">npm test</span></td><td>Corre las 26 pruebas (lector de Packet Tracer y reglas de las demos).</td></tr>
+<tr><td><span class="f">npm run export</span></td><td>Vuelca MySQL a los JSON de <span class="f">docs/</span>.</td></tr>
+<tr><td><span class="f">npm run publish:site</span></td><td>build + export + commit + push (GitHub Pages).</td></tr>
+<tr><td><span class="f">npm run topologias</span></td><td>Regenera la topología de todos los .pkt ya subidos.</td></tr>
+<tr><td><span class="f">npm run pkt -- archivo.pkt</span></td><td>Inspecciona un .pkt desde la terminal.</td></tr>
+<tr><td><span class="f">npm run db:setup</span></td><td>Crea las tablas (primera vez).</td></tr>
+</table>
+<p class="small">Si MySQL no responde tras reiniciar la Mac: <span class="f">brew services start mysql</span>.</p>
+
+<h2>10. Lo que está <u>fuera</u> del proyecto</h2>
+<table>
+<tr><th style="width:30%">Cosa</th><th>Dónde está</th></tr>
+<tr><td>Tu clave de administrador</td><td><span class="f">portafolio-site/.env</span> (línea <span class="f">ADMIN_KEY</span>). No la compartas.</td></tr>
+<tr><td>Los datos (proyectos, módulos…)</td><td>MySQL de tu Mac (instalado con Homebrew). Respáldalos de vez en cuando; <span class="f">docs/*.json</span> es una copia exportada.</td></tr>
+<tr><td>El sitio público</td><td>GitHub Pages, que sirve la carpeta <span class="f">docs/</span> del repositorio <span class="f">villeda14/portafolio</span>.</td></tr>
+<tr><td>Acceso rápido desde Drive</td><td>Alias <i>portafolio-site (proyecto)</i> en "Mi unidad/portafolio". El código no está dentro de Drive a propósito (miles de archivos de <span class="f">node_modules</span>).</td></tr>
+<tr><td>Originales de tus proyectos</td><td><span class="f">~/Downloads</span> (exportaciones de APEX y la grabación) y <span class="f">portafolio-site/material/</span>. Los de trabajo no se suben a GitHub.</td></tr>
+<tr><td>Carpeta antigua <span class="f">portafolio-api</span></td><td>En la Papelera; ya no se usa.</td></tr>
+</table>
+
+<h2>11. Glosario rápido</h2>
+<table>
+<tr><td style="width:24%"><b>TypeScript</b></td><td>JavaScript con tipos: el editor avisa de errores antes de ejecutar.</td></tr>
+<tr><td><b>API</b></td><td>El servidor que la página consulta para leer y guardar datos.</td></tr>
+<tr><td><b>Build / compilar</b></td><td>Convertir <span class="f">web/</span> en los archivos finales de <span class="f">docs/</span>.</td></tr>
+<tr><td><b>Modo administrador / público</b></td><td>Con la API encendida ves los botones de editar; en internet no.</td></tr>
+<tr><td><b>Módulo</b></td><td>Una sección del scroll (Redes, Programación, …) con su formato.</td></tr>
+<tr><td><b>Topología</b></td><td>El mapa de una red: dispositivos y cómo se conectan.</td></tr>
+<tr><td><b>Token firmado</b></td><td>Un código que sólo el servidor puede generar; si alguien lo altera, deja de validar.</td></tr>
+<tr><td><b>Demo</b></td><td>Recreación interactiva con datos ficticios de un proyecto real.</td></tr>
+</table>
+
+<footer>Guía generada el 18 de noviembre de 2026 a partir del estado real del proyecto (≈3 700 líneas de TypeScript, ≈500 de CSS, 26 pruebas automáticas). Si agregas piezas nuevas, actualiza <span class="f">documentacion/guia-del-proyecto.html</span> y vuelve a exportar el PDF.</footer>
+</body>
+</html>

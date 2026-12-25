@@ -6,5 +6,5 @@ const observer = new IntersectionObserver((entries) => {
 
 /** Anima la aparición de los elementos nuevos al entrar en pantalla. */
 export function observeReveals(): void {
-  qsa('.rv:not(.in), .card:not(.in), .note:not(.in), .t-item:not(.in)').forEach((el) => observer.observe(el));
+  qsa('.rv:not(.in), .card:not(.in), .note:not(.in), .t-item:not(.in), .tech-card:not(.in)').forEach((el) => observer.observe(el));
 }

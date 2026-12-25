@@ -5,7 +5,7 @@ import { esc } from '../../utils/html';
 import type { Modulo, Proyecto } from '../../types';
 
 type Refresh = () => Promise<void>;
-const TEXT_FIELDS = ['titulo', 'categoria', 'descripcion', 'tecnologias', 'fecha', 'enlace'] as const;
+const TEXT_FIELDS = ['titulo', 'categoria', 'descripcion', 'tecnologias', 'fecha', 'enlace', 'demo', 'aprendizaje'] as const;
 
 /** Formulario para agregar o editar un elemento de un módulo. */
 export function initItemForm(refresh: Refresh): { open: (m: Modulo, p?: Proyecto) => void } {

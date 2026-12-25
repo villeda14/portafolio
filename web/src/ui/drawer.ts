@@ -24,6 +24,6 @@ export function initDrawer(): void {
 
 export function renderDrawerModules(modulos: Modulo[]): void {
   byId('d-mods').innerHTML = modulos.length
-    ? modulos.map((m) => `<a href="#m-${esc(m.slug)}"><i class="fa-solid fa-${ICONS[m.tipo]}"></i>${esc(m.nombre)}</a>`).join('')
+    ? modulos.map((m) => `<a href="index.html#m-${esc(m.slug)}"><i class="fa-solid fa-${ICONS[m.tipo]}"></i>${esc(m.nombre)}</a>`).join('')
     : '<p style="padding:0 var(--s4);font-size:.85rem">Sin módulos todavía.</p>';
 }

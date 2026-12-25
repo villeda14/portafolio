@@ -11,7 +11,7 @@
     "build:web": "node scripts/build-web.mjs",
     "watch:web": "node scripts/build-web.mjs --watch",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test server/tests/*.test.ts",
+    "test": "tsx --test server/tests/*.test.ts web/tests/*.test.ts",
     "db:setup": "mysql -u root < server/db/schema.sql",
     "export": "tsx scripts/export-data.ts",
     "topologias": "tsx scripts/reprocess-topologies.ts",

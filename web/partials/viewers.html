@@ -1,0 +1,28 @@
+<dialog id="dlg-demo"><div class="dlg">
+  <div class="dlg-head"><h3 id="demo-t">Demo</h3><button class="x" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div>
+  <div id="demo-body"></div>
+</div></dialog>
+
+<dialog id="dlg-topo"><div class="dlg">
+  <div class="dlg-head"><h3 id="topo-t">Topología</h3><button class="x" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="topo-wrap">
+    <div class="topo-view" id="topo-view">
+      <div class="tv-legend" aria-hidden="true"><span><i class="l-straight"></i>Directo</span><span><i class="l-cross"></i>Cruzado</span><span><i class="l-serial"></i>Serial WAN</span></div>
+      <div class="tv-tools">
+        <button id="tz-in" aria-label="Acercar">+</button><button id="tz-out" aria-label="Alejar">−</button>
+        <button id="tz-0" aria-label="Restablecer vista"><i class="fa-solid fa-expand"></i></button>
+        <button id="tz-ports" aria-label="Mostrar puertos" aria-pressed="false"><i class="fa-solid fa-plug"></i></button>
+      </div>
+    </div>
+    <aside class="topo-side">
+      <h4>Simulación de tráfico</h4>
+      <div class="field"><label for="tp-from">Origen</label><select id="tp-from"></select></div>
+      <div class="field"><label for="tp-to">Destino</label><select id="tp-to"></select></div>
+      <div class="row-btns"><button class="btn btn-primary btn-sm" id="tp-go"><i class="fa-solid fa-play"></i> Enviar paquete</button><button class="btn btn-outline btn-sm" id="tp-clr" aria-label="Limpiar"><i class="fa-solid fa-rotate-left"></i></button></div>
+      <ol id="tp-log" aria-live="polite"></ol>
+      <h4>Dispositivo</h4>
+      <div class="box" id="tp-info">Toca un dispositivo para ver sus interfaces, direccionamiento y configuración.</div>
+      <p class="note-small">Topología leída automáticamente del archivo de Packet Tracer. La ruta se calcula sobre los enlaces; no es un emulador. Descarga el <span class="mono">.pkt</span> para simular el original.</p>
+    </aside>
+  </div>
+</div></dialog>

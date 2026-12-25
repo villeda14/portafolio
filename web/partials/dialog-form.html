@@ -1,0 +1,18 @@
+<dialog id="dlg-form"><div class="dlg">
+  <div class="dlg-head"><h3 id="form-t">Agregar</h3><button class="x" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div>
+  <form class="f" id="form">
+    <input type="hidden" name="seccion" id="f-seccion"><input type="hidden" id="f-id">
+    <div class="field"><label for="i-titulo">Título</label><input id="i-titulo" name="titulo" required></div>
+    <div class="field"><label for="i-cat">Categoría</label><input id="i-cat" name="categoria" list="dl-cat" required><datalist id="dl-cat"></datalist></div>
+    <div class="field"><label for="i-desc">Descripción</label><textarea id="i-desc" name="descripcion" required></textarea></div>
+    <div class="field" data-for="tarjetas notas"><label for="i-tec">Etiquetas (separadas por coma)</label><input id="i-tec" name="tecnologias"></div>
+    <div class="field" data-for="notas linea"><label for="i-fecha">Fecha</label><input id="i-fecha" name="fecha" placeholder="Ej. Nov 2026"></div>
+    <div class="field" data-for="tarjetas linea"><label for="i-enlace">Enlace (opcional)</label><input id="i-enlace" name="enlace" type="url"></div>
+    <div class="field" data-for="tarjetas linea"><label for="i-img">Imagen, GIF o video de vista previa</label><input id="i-img" name="imagen" type="file" accept="image/*,video/mp4,video/webm"><small>Ej. captura de la topología o grabación de la simulación.</small></div>
+    <div class="field" data-for="tarjetas"><label for="i-aprend">Lo que me llevo (aprendizajes y cómo me sentí)</label><textarea id="i-aprend" name="aprendizaje" rows="5" placeholder="Qué aprendiste de este proyecto, qué te llevas y qué sentiste al hacerlo"></textarea><small>Se muestra en la página del proyecto.</small></div>
+    <div class="field" data-for="tarjetas"><label for="i-demo">Demo interactiva (clave, opcional)</label><input id="i-demo" name="demo" placeholder="Ej. orden-cambio"><small>Debe existir en web/src/demos/registry.ts</small></div>
+    <div class="field" data-for="tarjetas"><label for="i-arc">Archivo descargable (.pkt, .pka, .pkz, .zip, .pdf)</label><input id="i-arc" name="archivo" type="file" accept=".pkt,.pka,.pkz,.zip,.pdf"><small>Máx. 50 MB. Si es un .pkt o .pka de Packet Tracer, la topología interactiva se genera sola.</small></div>
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></dialog>

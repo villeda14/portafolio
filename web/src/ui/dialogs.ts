@@ -1,26 +1,19 @@
-import { assetUrl } from '../api';
-import { state } from '../state';
-import { byId, qsa } from '../utils/dom';
-import { esc, isVideo } from '../utils/html';
+import { byId, qsa, reduceMotion } from '../utils/dom';
 
-/** Cierre genérico de <dialog>: botón ✕ y clic en el fondo. */
-export function initDialogs(): void {
-  qsa('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog')?.close()));
-  qsa<HTMLDialogElement>('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
-  byId<HTMLDialogElement>('dlg-prev').addEventListener('close', () => { byId('prev-b').innerHTML = ''; });
-  // los videos de las tarjetas se reproducen al pasar el mouse
-  document.addEventListener('mouseover', (e) => void (e.target as HTMLElement).closest<HTMLVideoElement>('video[data-hover-play]')?.play());
-  document.addEventListener('mouseout', (e) => (e.target as HTMLElement).closest<HTMLVideoElement>('video[data-hover-play]')?.pause());
+/** Las miniaturas en video se reproducen (mudas y en bucle) sólo mientras están a la vista. */
+function initThumbnailVideos(): void {
+  if (reduceMotion()) return;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) { const v = e.target as HTMLVideoElement; if (e.isIntersecting) void v.play().catch(() => undefined); else v.pause(); }
+  }, { threshold: 0.5 });
+  const scan = () => qsa<HTMLVideoElement>('video[data-hover-play]').forEach((v) => { if (!v.dataset.watched) { v.dataset.watched = '1'; io.observe(v); } });
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+  scan();
 }
 
-/** Vista previa ampliada (imagen o video) de un proyecto. */
-export function openPreview(id: number): void {
-  const p = state.items.find((q) => q.id === id);
-  if (!p?.imagen) return;
-  byId('prev-t').textContent = p.titulo;
-  const src = assetUrl(esc(p.imagen));
-  byId('prev-b').innerHTML =
-    (isVideo(p.imagen) ? `<video src="${src}" controls autoplay loop></video>` : `<img src="${src}" alt="${esc(p.titulo)}">`) +
-    `<p style="margin-top:var(--s4)">${esc(p.descripcion)}</p>`;
-  byId<HTMLDialogElement>('dlg-prev').showModal();
+/** Cierre genérico de <dialog> (botón ✕ y clic en el fondo) y miniaturas en video. */
+export function initDialogs(): void {
+  initThumbnailVideos();
+  qsa('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog')?.close()));
+  qsa<HTMLDialogElement>('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
 }

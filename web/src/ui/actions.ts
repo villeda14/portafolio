@@ -1,7 +1,6 @@
 import { adminRequest } from '../api';
 import { moduloOf, state } from '../state';
-import { openPreview } from './dialogs';
-import { openTopology } from './topology/viewer';
+import { openBrowse } from './modules/browse';
 import type { Modulo, Proyecto } from '../types';
 
 interface Handlers {
@@ -16,11 +15,8 @@ export function initActions({ openForm, refresh }: Handlers): void {
     const get = (attr: string) => t.closest<HTMLElement>(`[${attr}]`)?.getAttribute(attr) ?? null;
     const item = (id: string | null) => state.items.find((p) => p.id === Number(id));
 
-    const prev = get('data-prev');
-    if (prev) return openPreview(Number(prev));
-
-    const topo = get('data-topo');
-    if (topo) { const p = item(topo); if (p) await openTopology(p); return; }
+    const all = get('data-all');
+    if (all) return openBrowse(all);
 
     const add = get('data-add');
     if (add) { const m = moduloOf(add); if (m) openForm(m); return; }

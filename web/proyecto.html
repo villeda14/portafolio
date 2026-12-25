@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto | Josué Daniel Villeda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<!--@shell-->
+
+<main class="page" id="page">
+  <div class="container"><p class="oc-hint mono">Cargando proyecto…</p></div>
+</main>
+
+<footer>Diseñado y construido por <span style="color:var(--cyan)">Josué Daniel Villeda</span> © 2026</footer>
+
+<!--@dialog-form-->
+
+<dialog id="dlg-tech"><div class="dlg">
+  <div class="dlg-head"><h3 id="tech-t">Capacidad técnica</h3><button class="x" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div>
+  <form class="f" id="tech-form">
+    <input type="hidden" id="tf-id"><input type="hidden" id="tf-proyecto">
+    <div class="field"><label for="tf-titulo">Título</label><input id="tf-titulo" required placeholder="Ej. Procesos AJAX"></div>
+    <div class="field"><label for="tf-cat">Categoría</label><input id="tf-cat" list="tf-cats" placeholder="Ej. Base de datos, Interfaz, Seguridad…"><datalist id="tf-cats"></datalist></div>
+    <div class="field"><label for="tf-desc">Descripción</label><textarea id="tf-desc" required rows="4"></textarea></div>
+    <div class="field"><label for="tf-tec">Tecnologías (separadas por coma)</label><input id="tf-tec"></div>
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <p id="tf-msg" role="status"></p>
+  </form>
+</div></dialog>
+
+<!--@viewers-->
+<script type="module" src="assets/proyecto.js"></script>
+</body>
+</html>

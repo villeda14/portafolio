@@ -24,7 +24,23 @@ CREATE TABLE IF NOT EXISTS proyectos (
   archivo VARCHAR(255) NULL,
   archivo_nombre VARCHAR(255) NULL,
   topologia VARCHAR(255) NULL,
+  /* clave de una demo interactiva registrada en web/src/demos */
+  demo VARCHAR(40) NULL,
+  /* "Lo que me llevo": aprendizajes del proyecto */
+  aprendizaje TEXT NULL,
   creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+/* Área técnica de cada proyecto: una fila por capacidad/tecnología */
+CREATE TABLE IF NOT EXISTS proyecto_tecnica (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  proyecto_id INT NOT NULL,
+  titulo VARCHAR(150) NOT NULL,
+  categoria VARCHAR(60) NULL,
+  descripcion TEXT NOT NULL,
+  tecnologias VARCHAR(255) NULL,
+  orden INT NOT NULL DEFAULT 0,
+  INDEX (proyecto_id)
 );
 
 INSERT IGNORE INTO modulos (slug, nombre, descripcion, tipo, orden) VALUES

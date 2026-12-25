@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto | Josué Daniel Villeda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+<div class="progress" id="progress"></div>
+
+<header class="topbar"><a href="index.html#inicio" class="grad mono" style="font-weight:700;font-size:1.15rem">JD</a><button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><i class="fa-solid fa-bars"></i></button></header>
+<div class="veil" id="veil"></div>
+<nav class="drawer" id="drawer" aria-label="Menú principal">
+  <div class="d-head"><span>Menú</span><button class="x" id="d-close" aria-label="Cerrar menú"><i class="fa-solid fa-xmark"></i></button></div>
+  <a href="index.html#inicio"><i class="fa-solid fa-house"></i>Inicio</a>
+  <a href="index.html#sobre-mi"><i class="fa-solid fa-user"></i>Sobre mí</a>
+  <a href="index.html#habilidades"><i class="fa-solid fa-toolbox"></i>Arsenal</a>
+  <a href="index.html#demos"><i class="fa-solid fa-flask"></i>Demos en vivo</a>
+  <div class="d-sep">Módulos</div>
+  <div id="d-mods"></div>
+  <div class="d-sep">Más</div>
+  <a href="tecnica.html"><i class="fa-solid fa-screwdriver-wrench"></i>Área técnica</a>
+  <a href="index.html#contacto"><i class="fa-regular fa-envelope"></i>Contacto</a>
+  <div class="d-admin admin hidden"><button class="btn btn-outline" id="btn-gestion"><i class="fa-solid fa-sliders"></i> Gestionar módulos</button></div>
+</nav>
+
+
+<main class="page" id="page">
+  <div class="container"><p class="oc-hint mono">Cargando proyecto…</p></div>
+</main>
+
+<footer>Diseñado y construido por <span style="color:var(--cyan)">Josué Daniel Villeda</span> © 2026</footer>
+
+<dialog id="dlg-form"><div class="dlg">
+  <div class="dlg-head"><h3 id="form-t">Agregar</h3><button class="x" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div>
+  <form class="f" id="form">
+    <input type="hidden" name="seccion" id="f-seccion"><input type="hidden" id="f-id">
+    <div class="field"><label for="i-titulo">Título</label><input id="i-titulo" name="titulo" required></div>
+    <div class="field"><label for="i-cat">Categoría</label><input id="i-cat" name="categoria" list="dl-cat" required><datalist id="dl-cat"></datalist></div>
+    <div class="field"><label for="i-desc">Descripción</label><textarea id="i-desc" name="descripcion" required></textarea></div>
+    <div class="field" data-for="tarjetas notas"><label for="i-tec">Etiquetas (separadas por coma)</label><input id="i-tec" name="tecnologias"></div>
+    <div class="field" data-for="notas linea"><label for="i-fecha">Fecha</label><input id="i-fecha" name="fecha" placeholder="Ej. Nov 2026"></div>
+    <div class="field" data-for="tarjetas linea"><label for="i-enlace">Enlace (opcional)</label><input id="i-enlace" name="enlace" type="url"></div>
+    <div class="field" data-for="tarjetas linea"><label for="i-img">Imagen, GIF o video de vista previa</label><input id="i-img" name="imagen" type="file" accept="image/*,video/mp4,video/webm"><small>Ej. captura de la topología o grabación de la simulación.</small></div>
+    <div class="field" data-for="tarjetas"><label for="i-aprend">Lo que me llevo (aprendizajes y cómo me sentí)</label><textarea id="i-aprend" name="aprendizaje" rows="5" placeholder="Qué aprendiste de este proyecto, qué te llevas y qué sentiste al hacerlo"></textarea><small>Se muestra en la página del proyecto.</small></div>
+    <div class="field" data-for="tarjetas"><label for="i-demo">Demo interactiva (clave, opcional)</label><input id="i-demo" name="demo" placeholder="Ej. orden-cambio"><small>Debe existir en web/src/demos/registry.ts</small></div>
+    <div class="field" data-for="tarjetas"><label for="i-arc">Archivo descargable (.pkt, .pka, .pkz, .zip, .pdf)</label><input id="i-arc" name="archivo" type="file" accept=".pkt,.pka,.pkz,.zip,.pdf"><small>Máx. 50 MB. Si es un .pkt o .pka de Packet Tracer, la topología interactiva se genera sola.</small></div>
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></dialog>
+
+
+<dialog id="dlg-tech"><div class="dlg">
+  <div class="dlg-head"><h3 id="tech-t">Capacidad técnica</h3><button class="x" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div>
+  <form class="f" id="tech-form">
+    <input type="hidden" id="tf-id"><input type="hidden" id="tf-proyecto">
+    <div class="field"><label for="tf-titulo">Título</label><input id="tf-titulo" required placeholder="Ej. Procesos AJAX"></div>
+    <div class="field"><label for="tf-cat">Categoría</label><input id="tf-cat" list="tf-cats" placeholder="Ej. Base de datos, Interfaz, Seguridad…"><datalist id="tf-cats"></datalist></div>
+    <div class="field"><label for="tf-desc">Descripción</label><textarea id="tf-desc" required rows="4"></textarea></div>
+    <div class="field"><label for="tf-tec">Tecnologías (separadas por coma)</label><input id="tf-tec"></div>
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <p id="tf-msg" role="status"></p>
+  </form>
+</div></dialog>
+
+<dialog id="dlg-demo"><div class="dlg">
+  <div class="dlg-head"><h3 id="demo-t">Demo</h3><button class="x" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div>
+  <div id="demo-body"></div>
+</div></dialog>
+
+<dialog id="dlg-topo"><div class="dlg">
+  <div class="dlg-head"><h3 id="topo-t">Topología</h3><button class="x" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="topo-wrap">
+    <div class="topo-view" id="topo-view">
+      <div class="tv-legend" aria-hidden="true"><span><i class="l-straight"></i>Directo</span><span><i class="l-cross"></i>Cruzado</span><span><i class="l-serial"></i>Serial WAN</span></div>
+      <div class="tv-tools">
+        <button id="tz-in" aria-label="Acercar">+</button><button id="tz-out" aria-label="Alejar">−</button>
+        <button id="tz-0" aria-label="Restablecer vista"><i class="fa-solid fa-expand"></i></button>
+        <button id="tz-ports" aria-label="Mostrar puertos" aria-pressed="false"><i class="fa-solid fa-plug"></i></button>
+      </div>
+    </div>
+    <aside class="topo-side">
+      <h4>Simulación de tráfico</h4>
+      <div class="field"><label for="tp-from">Origen</label><select id="tp-from"></select></div>
+      <div class="field"><label for="tp-to">Destino</label><select id="tp-to"></select></div>
+      <div class="row-btns"><button class="btn btn-primary btn-sm" id="tp-go"><i class="fa-solid fa-play"></i> Enviar paquete</button><button class="btn btn-outline btn-sm" id="tp-clr" aria-label="Limpiar"><i class="fa-solid fa-rotate-left"></i></button></div>
+      <ol id="tp-log" aria-live="polite"></ol>
+      <h4>Dispositivo</h4>
+      <div class="box" id="tp-info">Toca un dispositivo para ver sus interfaces, direccionamiento y configuración.</div>
+      <p class="note-small">Topología leída automáticamente del archivo de Packet Tracer. La ruta se calcula sobre los enlaces; no es un emulador. Descarga el <span class="mono">.pkt</span> para simular el original.</p>
+    </aside>
+  </div>
+</div></dialog>
+
+<script type="module" src="assets/proyecto.js"></script>
+</body>
+</html>

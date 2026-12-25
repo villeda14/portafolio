@@ -1,0 +1,4 @@
+import{l as i,m as s}from"./chunk-VSOHIE4U.js";var d={Resumen:"chart-simple","Base de datos":"database",Interfaz:"window-maximize",Integraci\u00F3n:"plug",Seguridad:"shield-halved",Flujo:"diagram-project",L\u00F3gica:"code",Datos:"table",Redes:"network-wired"};function r(a,e=!1){let t=s(a.tecnologias).map(n=>`<span>${i(n)}</span>`).join(""),c=e?`<div class="actions"><button class="btn btn-outline btn-sm" data-tedit="${a.id}" aria-label="Editar"><i class="fa-solid fa-pen"></i></button><button class="btn btn-danger btn-sm" data-tdel="${a.id}" aria-label="Eliminar"><i class="fa-solid fa-trash"></i></button></div>`:"";return`<article class="tech-card" data-tech="${a.id}">
+    <div class="tech-ico"><i class="fa-solid fa-${d[a.categoria??""]??"gear"}"></i></div>
+    <span class="kicker">${i(a.categoria)}</span><h3>${i(a.titulo)}</h3><p>${i(a.descripcion)}</p>
+    ${t?`<div class="tags">${t}</div>`:""}${c}</article>`}export{r as a};

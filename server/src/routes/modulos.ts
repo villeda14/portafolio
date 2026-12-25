@@ -39,6 +39,7 @@ modulosRouter.put('/:id', requireAdmin, async (req, res) => {
 modulosRouter.delete('/:id', requireAdmin, async (req, res) => {
   const modulo = await one<Pick<Modulo, 'slug'>>('SELECT slug FROM modulos WHERE id = ?', [req.params.id]);
   if (modulo) {
+    await run('DELETE FROM proyecto_tecnica WHERE proyecto_id IN (SELECT id FROM proyectos WHERE seccion = ?)', [modulo.slug]);
     await run('DELETE FROM proyectos WHERE seccion = ?', [modulo.slug]);
     await run('DELETE FROM modulos WHERE id = ?', [req.params.id]);
   }
